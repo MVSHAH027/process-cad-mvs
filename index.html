@@ -1,0 +1,752 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Linecraft • Process CAD | Manish V. Shah</title><meta name="author" content="Manish V. Shah, Vadodara, India"><meta name="description" content="Linecraft Process CAD. Product contact: Manish V. Shah, Vadodara, India. WhatsApp: +91 94299 26447."><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font:13px 'Segoe UI',Arial,sans-serif;color:#20344b;--blue:#086a69;--edge:#d9e1e7;--mint:#e0f3ee;--muted:#62748a;overflow:hidden;min-width:930px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 11px;border:none;background:transparent;border-radius:6px;font-weight:550;white-space:nowrap}button:hover{background:#edf2f6}button:disabled{opacity:.35;pointer-events:none}button.sel,.sel:hover{background:var(--mint);color:#00695d}button.key{background:#09756c;color:white}button.key:hover{background:#075d56}input,select{border:1px solid #cdd8e1;border-radius:5px;padding:8px 9px;background:white;min-width:0;width:100%;outline-color:#188e80}input::placeholder{color:#8491a2}
+.row,header,nav,footer,.tools{display:flex;align-items:center;gap:7px}.push{flex:1}.sep{height:22px;width:1px;background:var(--edge);margin:0 6px}header{height:56px;padding:0 17px;background:#12263b;color:#f4f8fb}header button:hover{background:#253d53}header .sep{background:#3b5167;margin:0 13px}header b{font-size:20px;letter-spacing:-.7px}header .key{background:#37c3aa;color:#102c36}header .key:hover{background:#64dbc8}#project{overflow:hidden;text-overflow:ellipsis;max-width:28vw;display:block;text-align:left}nav{padding:0 15px;height:49px;gap:3px;border-bottom:1px solid var(--edge)}nav button{padding:8px 9px}nav select{width:130px;padding:7px}i{display:inline-flex}main{display:grid;grid-template-columns:244px minmax(0,1fr) 246px;height:calc(100vh - 135px)}aside{background:#fff;display:flex;flex-direction:column;min-height:0;overflow:auto;border-right:1px solid var(--edge)}#right{border-left:1px solid var(--edge);border-right:0;padding:17px;gap:14px}h3{font-size:14px;margin:0;letter-spacing:-.2px}h2{margin:0;font-size:19px;letter-spacing:-.4px}h4,.kicker{font-size:10px;letter-spacing:1.15px;margin:0;text-transform:uppercase;color:#63758b;font-weight:700}.kicker{color:var(--blue)}.muted,small,p{color:var(--muted);line-height:1.55}p{margin:7px 0}small{font-size:12px}.pad{padding:16px 14px 11px}.count{background:#f0f4f7;color:#506177;border-radius:5px;padding:3px 6px;font-size:11px}#cats{overflow:auto;flex:1;padding:0 12px 12px;scrollbar-width:thin}summary{cursor:pointer;padding:12px 3px;font-size:12px;font-weight:600}summary span{float:right;color:#8997a6;font-weight:400}details{border-top:1px solid #e3eaf0}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-bottom:10px}.tile{flex-direction:column;gap:3px;white-space:normal;font-size:11px;line-height:1.18;border:1px solid #dfe6ed;padding:6px 2px;height:82px;font-weight:500}.tile:hover{background:#f0faf7;border-color:#70b3ab}.tile svg{height:40px;width:65px}.foot{border-top:1px solid var(--edge);padding:9px}.foot button{width:100%;color:var(--blue)}
+#center{position:relative;display:flex;flex-direction:column;background:#e9eef3;min-height:0}.tabs{padding:0 12px;height:43px;flex-shrink:0;background:#f5f7fa;border-bottom:1px solid var(--edge);gap:15px}.tabs button{height:100%;border-radius:0;padding:0 6px;color:#607487;font-size:12px;border-bottom:3px solid transparent}.tabs button.active{color:#066b61;border-color:#0b8776}.tabs b{font-size:13px}.tabs span{font-weight:400}#stage{flex:1;min-height:0;overflow:hidden;touch-action:none;position:relative}#sheet{position:absolute;box-shadow:0 2px 10px #1233;display:block;background:white;user-select:none;overflow:hidden}#sheet .thing{cursor:move}#sheet .pipe{cursor:pointer}#sheet .thing:hover .sym{color:#008a7a}#sheet .pipe:hover .ink{stroke:#0faa95}#stage.placing,#stage.placing *{cursor:crosshair}#stage.pan,#stage.pan *{cursor:grab}.tools{background:white;position:absolute;bottom:13px;right:15px;padding:3px;gap:1px;border-radius:8px;box-shadow:0 1px 5px #14304427}.tools button{padding:7px}.tools span{font-size:12px;width:44px;text-align:center}#toast{position:absolute;bottom:14px;left:15px;background:#163146;color:white;border-radius:6px;padding:10px 14px;max-width:60%;pointer-events:none;z-index:3}footer{height:30px;background:#f8fafb;border-top:1px solid var(--edge);font-size:11.5px;padding:0 16px;color:#586c83}footer button{padding:4px 8px;font-size:11px}#hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.contact-footer{flex-shrink:0;color:#08766b;white-space:nowrap}.contact-card{display:grid;gap:8px;padding:20px;background:#edf7f5;border:1px solid #c3e4de;border-radius:9px}.contact-card a{color:#086b62;text-decoration:none;font-weight:600}.contact-card a:hover{text-decoration:underline}label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#53667b}label input,label select{color:#162f44;font-size:13px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rule{border-top:1px solid var(--edge)}.panel{padding:12px;background:#f3f7f9;border-radius:7px;line-height:1.5}.outline{border:1px solid var(--edge)}.warn{color:#995718;background:#fff5de;padding:4px 7px;border-radius:4px;font-size:11px}.danger{color:#b53238}.link{color:var(--blue)}dialog{border:1px solid var(--edge);border-radius:12px;width:510px;max-width:93vw;max-height:88vh;padding:21px;box-shadow:0 10px 45px #09273931;color:inherit}dialog::backdrop{background:#0b1e345c}dialog .body{margin:12px 0;display:grid;gap:12px}dialog button.action{border:1px solid var(--edge);padding:14px;text-align:left;justify-content:flex-start;white-space:normal}table{border-collapse:collapse;text-align:left;width:100%;font-size:12px}td,th{border-bottom:1px solid var(--edge);padding:8px 7px;white-space:nowrap}th{background:#edf3f6}td input{min-width:88px}tr:hover{background:#f5faf9}.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.legend div{display:flex;align-items:center;gap:7px;font-size:12px;break-inside:avoid}.legend svg{width:60px;height:48px;flex-shrink:0}.badge{background:var(--mint);color:#086d65;border-radius:4px;padding:4px 7px;font-size:11px}#print{display:none}.flex{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:1250px){main{grid-template-columns:210px minmax(0,1fr) 216px}nav button{padding:8px 7px}.optional{display:none}.tabs span{display:none}#right{padding:13px}.tile{height:79px}header{gap:4px}}@media(max-width:1050px){nav button{font-size:12px;gap:4px;padding:8px 5px}nav{gap:1px;padding:0 8px}header button{padding:8px}main{grid-template-columns:195px minmax(0,1fr) 205px}}
+@media print{@page{size:A3 landscape;margin:9mm}body{min-width:0;overflow:visible}body>*:not(#print){display:none!important}#print{display:block}#print>svg{width:100%;height:auto}#print h3{margin:15px 0 6px;break-after:avoid}}
+/* Learning center and practice coach */
+dialog{position:fixed;top:50%;left:50%;bottom:auto;right:auto;transform:translate(-50%,-50%);margin:0;overflow:auto}
+.coach-heading .coach-count{margin-left:5px}
+#project{min-width:0;max-width:min(27vw,320px)}
+header .learn-nav{font-weight:650;border:1px solid #3b5368}
+header .learn-nav:hover{background:#284458}
+#coach[hidden]{display:none}
+#coach{flex-shrink:0;border-bottom:1px solid #c6dcd7;background:#f6fbfa;display:grid;gap:6px;padding:10px 13px 9px;min-width:0;color:#18344a}
+.coach-heading{display:flex;align-items:center;gap:8px;font-size:12px;min-width:0}
+.coach-heading b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coach-heading button{padding:4px 7px;font-size:11px;flex-shrink:0;color:#9e472a}
+.practice-flag{font-size:10px;font-weight:800;letter-spacing:1px;background:#ffecd7;color:#884919;border-radius:4px;padding:4px 6px}
+.coach-count{color:#667e86;font-size:11px;white-space:nowrap}
+#coach progress,.course-progress progress{width:100%;height:5px;border:0;border-radius:99px;appearance:none;background:#dbeae6;display:block}
+#coach progress::-webkit-progress-bar,.course-progress progress::-webkit-progress-bar{background:#dbeae6;border-radius:99px}
+#coach progress::-webkit-progress-value,.course-progress progress::-webkit-progress-value{background:#0a8b7b;border-radius:99px}
+#coach progress::-moz-progress-bar,.course-progress progress::-moz-progress-bar{background:#0a8b7b;border-radius:99px}
+.coach-task{min-width:0;max-height:108px;overflow-y:auto}
+.coach-task h3{font-size:15px;margin:0 0 3px;color:#143249}
+.coach-task p{color:#20384c;line-height:1.35;font-size:12.5px;margin:0 0 3px}.coach-task small{font-size:11.5px}
+.coach-buttons{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.coach-buttons button{font-size:11.5px;padding:6px 8px;min-height:27px}
+.coach-stats{color:#617884;font-size:10.5px;white-space:nowrap}
+.coach-feedback{background:#fff0d7;color:#8a501a;border-radius:5px;padding:5px 8px;font-size:12px}
+.coach-focus{outline:2px solid #d78824!important;outline-offset:2px}
+#stage.coach-focus,#right.coach-focus,#cats.coach-focus{outline-offset:-3px}
+.welcome-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center;background:#ecf7f3;border:1px solid #cce6df;border-radius:10px;padding:23px}
+.welcome-copy h2{font-size:26px;line-height:1.13;margin:7px 0 9px;color:#19374a}
+.welcome-copy p{margin:0 0 15px;font-size:13.5px}.welcome-diagram svg{width:100%;height:auto;display:block}
+.welcome-loaded{display:flex;flex-direction:column;gap:3px;background:#fff;border-radius:6px;padding:10px 12px;min-width:0;border:1px solid #d8e7e4}
+.welcome-loaded strong{font-size:10px;color:#08766b;text-transform:uppercase;letter-spacing:.8px}.welcome-loaded span{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.welcome-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.welcome-choice{display:flex;align-items:center;gap:11px;text-align:left;white-space:normal;padding:18px 13px;border:1px solid #d0e1e4;border-radius:9px;justify-content:flex-start;background:#fff;min-width:0}
+button.welcome-choice:hover{border-color:#4da89c;background:#f2faf7}
+button.welcome-choice.primary{background:#08766b;color:#fff;border-color:#08766b}
+button.welcome-choice.primary:hover{background:#075c54}
+.welcome-choice strong{display:block;font-size:14.5px;line-height:1.3;margin-bottom:5px}.welcome-choice small{display:block;font-size:11.5px;line-height:1.35}.welcome-choice.primary small{color:#d5f2ea}
+.choice-icon{width:31px;height:31px;display:grid;place-items:center;background:#e5f3f0;color:#08766b;border-radius:6px;font-size:21px;flex-shrink:0}
+.welcome-choice.primary .choice-icon{background:#ffffff26;color:#fff}
+.choice-arrow{margin-left:auto;font-size:25px;font-weight:400}
+.welcome-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.learn-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.learn-head p{flex:1;min-width:200px;margin:0}
+.help-layout{display:grid;grid-template-columns:minmax(185px,242px) minmax(0,1fr);height:min(56vh,550px);min-height:260px;border:1px solid #dce6ec;border-radius:10px;overflow:hidden}
+.help-side{display:flex;flex-direction:column;min-height:0;padding:12px;background:#f4f7f9;border-right:1px solid #dce6ec;gap:8px}
+.help-list{overflow:auto;min-height:0;scrollbar-width:thin}.help-group{font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:750;color:#61758a;padding:11px 6px 4px}
+button.help-topic{display:block;width:100%;text-align:left;padding:8px;white-space:normal;line-height:1.32;font-size:12px;font-weight:550;border-radius:6px;margin-bottom:2px}
+button.help-topic.chosen{background:#dbeee9;color:#08675e;font-weight:700}
+.help-article{overflow-y:auto;padding:20px 23px;line-height:1.48;min-width:0}.help-article h2{font-size:23px;margin:6px 0 9px}.help-article h3{margin:16px 0 9px;color:#08766b}.help-summary{color:#486579;font-size:13.5px}.help-steps{padding-left:24px;margin:0 0 16px;font-size:13px}.help-steps li{padding-left:3px;margin:0 0 10px}.help-steps li::marker{font-weight:bold;color:#0a8074}
+.help-tip{background:#eef6f4;border-left:3px solid #129183;padding:12px 13px;border-radius:4px}.help-tip p{color:#30566a;margin:6px 0 0;line-height:1.5}
+.help-practice{margin:14px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #dce6e5;padding-top:13px}.help-practice small{display:block;margin-top:3px}
+.learn-foot{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.tutorial-intro{display:flex;align-items:center;gap:18px;padding:16px 19px;background:#ebf7f3;border:1px solid #c9e5dd;border-radius:10px}
+.tutorial-intro>div:first-child{flex:1;min-width:0}.tutorial-intro h2{font-size:24px;margin-top:5px}.tutorial-intro p{margin:6px 0 0;max-width:580px}
+.course-progress{width:142px;flex-shrink:0;background:#fff;padding:12px 14px;border:1px solid #d5e8e2;border-radius:8px}
+.course-progress b{display:block;font-size:23px;color:#08766b}.course-progress small{display:block;margin-bottom:10px;font-size:11px}.course-progress progress{height:7px}
+.tutorial-actions{flex-wrap:wrap}.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:min(48vh,470px);overflow:auto;padding:2px}
+button.lesson-card{border:1px solid #d7e4e7;border-radius:8px;text-align:left;white-space:normal;display:flex;align-items:stretch;flex-direction:column;justify-content:flex-start;gap:8px;padding:13px;background:#fff}
+button.lesson-card:hover{border-color:#4ca89c;background:#f4faf8}
+.lesson-meta{display:flex;align-items:center;justify-content:space-between;font-size:10.5px}
+.lesson-number{background:#eaf4f2;color:#0b7167;border-radius:4px;padding:3px 6px;font-weight:800}
+.lesson-count{color:#62798c;font-weight:500}.lesson-complete{color:#08766b;background:#e5f4eb;padding:3px 6px;border-radius:4px}
+.lesson-card strong{font-size:14px;font-weight:700;line-height:1.25}.lesson-desc{font-size:12px;line-height:1.4;color:#5d7185;font-weight:400;flex:1}.lesson-go{font-size:12px;color:#08766b;font-weight:650}
+.lesson-result{text-align:center;padding:15px 9px}.result-mark{border-radius:50%;width:56px;height:56px;margin:0 auto 13px;display:grid;place-items:center;background:#dff4ea;color:#08766b;font-size:29px;font-weight:bold}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.result-stats>div{border-radius:7px;background:#f0f6f5;padding:13px 5px}.result-stats b{display:block;font-size:23px;color:#08766b}.result-stats small{font-size:11px}
+.learning-manual section{break-inside:avoid;page-break-inside:avoid;padding-bottom:12px}.learning-manual li{margin:5px 0}.learning-manual h1{font-size:22px}.learning-manual h2{font-size:16px;color:#08766b;margin-top:12px}
+@media(max-width:1100px){header .learn-nav{padding:7px 6px}#project{max-width:19vw}.coach-stats{display:none}}
+@media(max-width:760px){.welcome-hero{grid-template-columns:1fr}.welcome-diagram{display:none}.welcome-actions{grid-template-columns:1fr}.help-layout{grid-template-columns:175px minmax(0,1fr)}.lesson-grid{grid-template-columns:1fr}}
+@media print{#print.learning-manual{font-family:Arial,sans-serif;font-size:12pt;line-height:1.45;color:#17364b}#print.learning-manual .manual-intro{break-before:page;page-break-before:always}#print.learning-manual .manual-intro:first-child{break-before:auto;page-break-before:auto}}
+
+</style>
+<header><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="#4fdec1" stroke-width="3.5"><path d="M6 8v16h12V8h8"/><circle cx="6" cy="6" r="3"/><circle cx="26" cy="8" r="3"/></svg><b>Linecraft</b><div class="sep"></div><button id="project" onclick="selectItem(null)" title="Edit drawing details"></button><span id="dirty" style="color:#92afc1;font-size:11px"></span><div class="push"></div>
+<button data-learn="new" onclick="newDoc()" data-i="plus">New</button><button data-learn="open" onclick="file.click()" data-i="open">Open</button><button data-learn="save" onclick="save()" data-i="save">Save</button><button data-learn="export" class="key" onclick="exportsMenu()" data-i="out">Export</button><div class="sep"></div><button class="learn-nav" onclick="help()" title="Help &amp; reference (F1)" data-i="help">Help</button><button class="learn-nav" onclick="tutorialHub()" title="Guided tutorials (F2)" data-i="book">Tutorials</button><input type=file hidden id=file accept=".json,.lcp,.svg,.dxf"></header>
+<nav><button id="undo" onclick="historyStep(-1)" data-i="undo" title="Undo • Ctrl Z"></button><button id="redo" onclick="historyStep(1)" data-i="redo" title="Redo • Ctrl Y"></button><div class="sep"></div>
+<button data-tool="select" data-i="select">Select</button><button data-tool="pan" data-i="pan" title="Pan • Space + drag"></button><button data-tool="line" data-i="line">Connect</button><select id="styleLine" title="Connection type"></select><button data-tool="note" data-i="text">Text</button><div class="sep"></div>
+<button id="rotate" onclick="rotateItem()" data-i="rotate" title="Rotate • R"><span class="optional">Rotate</span></button><button id="duplicate" onclick="duplicateItem()" data-i="copy" title="Duplicate • Ctrl D"></button><button id="del" onclick="removeItem()" data-i="delete" title="Delete"></button><div class="push"></div>
+<button data-learn="data" onclick="register()" data-i="table">Data</button><button data-learn="legend" onclick="legend()" data-i="book">Legend</button><button data-learn="check" class="outline" onclick="check()" data-i="check">Check <span id="issues"></span></button></nav>
+<main><aside><div class="pad"><div class="row"><h3>Symbol library</h3><div class="push"></div><span class="count" id="count"></span></div><input id="search" style="margin:14px 0 9px" placeholder="Search name or tag…" type="search"><select id="category"></select></div><div id="cats"></div><div class="foot"><button data-learn="custom" onclick="custom()" data-i="plus">Custom symbol</button></div></aside>
+<div id="center"><div class="tabs row"><button id="pfd" onclick="switchTo('PFD')"><b>PFD</b><span style="margin-left:4px">Process flow</span></button><button id="pid" onclick="switchTo('PID')"><b>P&amp;ID</b><span style="margin-left:4px">Piping &amp; instrumentation</span></button><div class="push"></div><button data-learn="copy" onclick="seed()" title="Copy PFD to P&ID" data-i="copy">Copy PFD</button></div>
+<section id="coach" hidden aria-label="Guided practice instructions"></section><div id="stage"><svg id="sheet" viewBox="0 0 1200 840" xmlns="http://www.w3.org/2000/svg"></svg><div id="toast" hidden></div>
+<div class="tools"><button data-i="minus" onclick="zoomBy(.8)"></button><span id="zoom"></span><button data-i="plus" onclick="zoomBy(1.25)"></button><div class="sep"></div><button data-i="fit" title="Fit sheet • F" onclick="fit()"></button></div></div></div>
+<aside id="right"></aside></main>
+<footer><span style="color:#087b70;font-weight:600">● &nbsp; Offline</span><div class="sep"></div><span id="hint"></span><div class="push"></div><span id="coords"></span><button id="grid" onclick="gridOn=!gridOn;draw()">Grid</button><button id="snap" onclick="snapOn=!snapOn;draw()">Snap</button><button class="contact-footer" onclick="about()" title="About Linecraft · Vadodara, India · WhatsApp +91 94299 26447">Manish V. Shah <span class="optional">· WhatsApp +91 94299 26447</span></button><button onclick="about()" title="About Linecraft">v0.2.0</button></footer>
+<dialog id="modal"></dialog><div id="print"></div>
+<script>
+if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return this.split(a).join(b)};
+'use strict';
+const $=id=>document.getElementById(id),sheet=$('sheet'),stage=$('stage'),modal=$('modal'),file=$('file'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"), clone=o=>JSON.parse(JSON.stringify(o)),uid=()=>(crypto.randomUUID?.()||'i'+Date.now()+'_'+Math.random().toString(36).slice(2)),icons={
+plus:'M12 5v14M5 12h14',minus:'M5 12h14',open:'M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8Z',save:'M4 3h13l4 4v14H4ZM8 3v6h8V3M8 21v-8h9v8',out:'M12 16V3M6 9l6-6 6 6M4 15v6h16v-6',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1M12 17v.3',undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6M21 11H10q-7 0-7 8',select:'M5 3l15 10-7 1-4 7Z',pan:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3',line:'M3 16h5v-9h13m-4-4 4 4-4 4M1 14h4v4H1Z',text:'M4 7V4h16v3M12 4v16M8 20h8',rotate:'M3 3v7h7M3 10a9 9 0 1 1 2 8',copy:'M9 9h12v12H9ZM5 15H3V3h12v2',delete:'M4 6h16M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7M14 10v7',table:'M3 4h18v16H3ZM3 10h18M3 15h18M10 10v10',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',check:'M4 5l8-3 8 3v7q-1 6-8 10-7-4-8-10ZM8 12l3 3 5-6',fit:'M3 9V3h6M3 15v6h6M21 9V3h-6M21 15v6h-6',x:'M5 5l14 14M5 19 19 5'};
+function decorate(){document.querySelectorAll('[data-i]').forEach(b=>{b.insertAdjacentHTML('afterbegin','<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[b.dataset.i]+'"/></svg>');b.removeAttribute('data-i')})}
+const base={},styles={'Process':['#1d425e','',3.2],'Utility':['#137d78','',2.5],'Secondary':['#577185','',1.8],'Impulse':['#80602e','',2],'Electrical':['#9b5519','10 6',2.3],'Pneumatic':['#8551a4','14 4 3 4',2.4],'Hydraulic':['#30609c','16 5',2.5],'Data link':['#7351a0','3 5',2.5],'Capillary':['#784754','14 4 3 4 3 4',2.3],'Boundary':['#6b7280','20 6 4 6',1.5]};
+const path=d=>'<path d="'+d+'"/>',circle=r=>'<circle r="'+r+'"/>',box=(w,h,r=0)=>'<rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>',txt=(s,y=5,size=14,x=0,weight=600,fill='#19374d',anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'" stroke="none">'+esc(s)+'</text>';
+let cat;
+function add(k,n,p,w,h,g,a=''){base[k]={k,n,p,w,h,g,a,cat}}
+cat='Equipment';
+const vessel=box(76,150,34),drum=box(130,66,31),tank=path('M-50-40 0-60 50-40V56H-50ZM-50-40H50'),pump=circle(34)+path('M-20 28-34 46H34L20 28M-21-26 34 0-21 26Z'),hx=circle(39)+path('M-39 0H-21L-9-20 10 20 21 0H39');
+add('pump','Centrifugal pump','P',68,68,pump,'rotating');add('hx','Heat exchanger','E',78,78,hx,'shell tube');add('vessel','Vertical vessel','V',76,150,vessel+path('M-35-48H35M-35 48H35'),'flash separator drum');add('drum','Horizontal drum','V',130,66,drum+path('M-40-32V32M40-32V32'),'separator receiver');add('column','Tray column','C',76,196,box(76,196,34)+path('M-38-54H28V-43M38-27H-28V-16M-38 0H28V11M38 27H-28V38M-38 54H28V65'),'distillation tower');add('tank','Storage tank','TK',100,112,tank);add('compressor','Compressor','K',86,96,path('M-43-48 43-25V25L-43 48Z'),'gas');add('furnace','Fired heater','H',110,120,path('M-55-36-12-50V-76H12V-50L55-36V60H-55ZM-55 0H-33V-24H33V24H-33V0M33 0H55M-18 55l8-17 10 17 10-17 8 17'),'furnace');add('reactor','Agitated reactor','R',76,150,vessel+path('M0-88V26M-23 11 23 26M23 11-23 26')+'<rect x="-12" y="-98" width="24" height="20"/>');add('filter','Filter','F',78,78,box(78,78)+path('M-39 39 39-39'));
+cat='Flow & references';
+add('in','Feed inlet','IN',104,42,path('M-52-21H25L52 0 25 21H-52Z'),'source battery limit');add('out','Product outlet','OUT',104,42,path('M-52-21H25L52 0 25 21H-52Z'),'destination sink');add('joint','Junction','J',8,8,'<circle r="5" fill="currentColor"/>','tee branch');add('link','Off-page link','OP',76,48,path('M-38-24H14L38 0 14 24H-38Z'),'connector');add('tie','Tie-in point','TP',44,44,circle(22)+path('M-16-16 16 16M-16 16 16-16'));add('limit','Battery limit','BL',40,60,path('M-20-30V30M20-30V30M-20 0H20'));add('mix','Mixer','MX',60,60,path('M-30-30 30 0-30 30Z'));add('split','Splitter','SP',60,60,path('M30-30-30 0 30 30Z'));add('energy','Energy stream','Q',60,40,path('M-30-8H6V-20L30 0 6 20V8H-30Z'));
+cat='Valves & protection';
+const valve=path('M-24-14 24 14V-14L-24 14Z'),act=path('M0 0V-24M-19-24A19 16 0 0 1 19-24Z');
+for(let [k,n,p,g] of [['gate','Gate valve','HV',''],['globe','Globe valve','HV','<circle r="6" fill="currentColor"/>'],['ball','Ball valve','BV',circle(9)],['plug','Plug valve','HV',box(12,12)],['bf','Butterfly valve','HV',path('M-7 17 7-17')+circle(4)],['needle','Needle valve','NV',path('M0 0-5-21H5Z')],['cv','Control valve','FV',act],['mov','Motorised valve','MOV',path('M0 0V-23')+'<g transform="translate(0 -33)">'+box(26,20)+txt('M')+'</g>'],['sol','Solenoid valve','XV',path('M0 0V-22')+'<g transform="translate(0 -32)">'+box(22,20)+txt('S')+'</g>'],['sdv','Shutdown valve','SDV',path('M0 0V-24M-16-24V-44H16V-24Z')+txt('SD',-30,11)],['diaph','Diaphragm valve','HV',path('M-12-8Q0-25 12-8')],['manual','Hand valve','HV',path('M0 0V-30M-12-30H12')]])add(k,n,p,48,28,valve+g);
+add('check','Check valve','NRV',48,30,path('M-24-15 7 0-24 15ZM7-15V15M7 0H24'),'non return');add('three','3-way valve','HV',48,48,valve+path('M0 0-13 24H13Z'));add('psv','Relief valve','PSV',48,48,path('M-24 0H0L24-13V13L0 0 13 24H-13L0 0V-8l-6-4 12-5-12-5 12-5-6-4V-37M-10-37H10'),'safety');add('rd','Rupture disc','RD',36,44,path('M-18 0H-7M7 0H18M-7-22V22M7-22V22M-7-18Q14 0-7 18'));
+cat='Piping & fittings';
+for(let [k,n,p,d] of [['fl','Flange pair','FL','M-20 0H20M-5-19V19M5-19V19'],['blind','Blind flange','BF','M-20 0H0M0-20V20M6-20V20M6 0H20'],['reducer','Concentric reducer','RED','M-20-15 20-6V6L-20 15Z'],['ecc','Eccentric reducer','RED','M-20-15 20 0V15H-20Z'],['strainer','Y strainer','STR','M-20 0H20M-12 0 9 24 18 16 3 0ZM6 27 21 14'],['vent','Vent','VT','M-20 0H0V-25H18M13-30 18-25 13-20'],['drain','Drain','DR','M-20 0H0V24M-9 15 0 24 9 15'],['flex','Expansion joint','EJ','M-20 0H-15L-10-16-5 16 0-16 5 16 10-16 15 0H20'],['orifice','Orifice plate','FE','M-20 0H20M-5-19V-4H5V-19M-5 19V4H5V19M-5-19H5V-29H-5Z'],['nozzle','Nozzle','N','M-20 0H20M12-14V14M-12-11H12M-12 11H12']])add(k,n,p,40,36,path(d));
+add('trap','Steam trap','ST',40,40,circle(20)+txt('T'));add('sight','Sight glass','SG',40,40,circle(20)+path('M-14-14 14 14M-14 14 14-14'));add('sample','Sample point','SP',40,40,path('M-20 0H20M0 0V18M-8 18H8L0 28Z'));add('spec','Spec break','SB',40,36,path('M-20 0H20M-10 18 10-18'));
+cat='Instruments';
+for(let [p,v] of Object.entries({F:'Flow',P:'Pressure',T:'Temperature',L:'Level',A:'Analysis'}))for(let [s,n] of Object.entries({T:'transmitter',I:'indicator',IC:'indicating controller',SH:'high switch',SL:'low switch',AH:'high alarm',AL:'low alarm',E:'element'})){
+let code=p+s; add(code,v+' '+n,code,66,66,circle(33), 'sensor '+code);base[code].loc=s.includes('C')||s[0]=='A'?'Panel':'Field'}
+for(let [p,n] of Object.entries({PDT:'Differential pressure transmitter',PDI:'Differential pressure indicator',LSHH:'High-high level switch',LSLL:'Low-low level switch',PSHH:'High-high pressure switch',TSHH:'High-high temperature switch',FY:'Flow relay',HS:'Hand switch',ZI:'Position indicator',SI:'Speed indicator',VI:'Vibration indicator',IY:'Current converter'})){add(p,n,p,66,66,circle(33));base[p].loc='Field'}
+cat='Heat transfer';
+for(let [k,n,p,g] of [['cooler','Cooler','E',path('M-30-25 30 25M17 25H30V12')],['heater','Heater','E',path('M-30 25 30-25M17-25H30V-12')],['cond','Condenser','E',path('M-39 0H-18V20H18V0H39M0-39V20')],['boil','Reboiler','E',path('M-39 0H-18V-20H18V0H39M0 39V-20')],['plate','Plate exchanger','E',path('M-25-28V28M-9-37V37M9-37V37M25-28V28')]])add(k,n,p,78,78,circle(39)+g);
+add('air','Air cooler','EA',108,70,box(108,70)+circle(29)+path('M-21-20 21 20M-21 20 21-20'));add('double','Double pipe','E',120,48,box(120,48)+path('M-60-10H60M-60 10H60M-40-24V-39M40 24V39'));
+cat='Rotating machinery';
+for(let [k,n,p,g] of [['pd','Positive displacement pump','P','<circle cx="-14" r="13"/><circle cx="14" r="13"/>'],['rec','Reciprocating pump','P',path('M-30-12H30M-30 12H30M-8-12V12H4V-12ZM4 0H34')],['blower','Blower','B',path('M-20-26 34 0-20 26Z')],['fan','Fan','FN',path('M-24-24 24 24M24-24-24 24')+circle(6)],['motor','Electric motor','M',txt('M',9,25)],['vac','Vacuum pump','VP',txt('VP',6,20)]])add(k,n,p,68,68,circle(34)+g);
+add('turb','Turbine','KT',86,96,path('M43-48-43-25V25L43 48Z'));add('eject','Ejector','J',100,50,path('M-50-25-10-8H10L50-22V22L10 8H-10L-50 25ZM0-8V-35'));
+cat='Storage & separation';
+add('sphere','Spherical tank','TK',108,108,circle(54)+path('M-33 43V70M33 43V70'));add('float','Floating roof tank','TK',104,112,path('M-52-56V56H52V-56M-52-28H52M-52-38H52'));add('open','Open tank','TK',100,100,path('M-50-50V50H50V-50'));add('bed','Packed tower','C',76,184,box(76,184,32)+path('M-38-57H38V57H-38ZM-38-57 38 57M38-57-38 57'));add('fixed','Fixed bed reactor','R',76,150,vessel+path('M-38-35H38V35H-38ZM-38-35 38 35M38-35-38 35'));add('ko','Knockout drum','V',76,150,vessel+path('M-38-32H38M-36-44H36M-38 33H38'),'KO separator');add('cyclone','Cyclone','CY',80,130,path('M-40-65H40V-20L8 65H-8L-40-20ZM0-80V-28M-40-20H40'));add('scrub','Scrubber','C',76,150,vessel+path('M-38-32H38M0-32-23-8H23L0-32M-38 38H38'));add('sep3','Three-phase separator','V',130,66,drum+path('M-64 5H21V-8M21 5V33M21 15H61'));add('flare','Flare stack','FL',50,150,path('M-10-55H10V75H-10ZM-25 75H25M-10-60Q-23-72 0-95Q-4-78 12-75Q18-67-10-60Z'));
+cat='Logic & control';
+for(let [p,n] of [['AND','AND logic'],['OR','OR logic'],['NOT','NOT logic'],['SIS','Safety function'],['PLC','PLC function'],['DCS','DCS function'],['ESD','Emergency shutdown'],['IP','I/P converter'],['INT','Interlock']])add(p,n,p,62,54,box(62,54)+txt(p==='IP'?'I/P':p,6,16))
+add('text','Text note','Note',80,32,txt('Text',6,20));
+let doc,mode='PFD',sel=null,lib,stack=[],ahead=[],scale=1,X=0,Y=0,tool='select',pending=null,start=null,drag=null,gridOn=true,snapOn=true,space=false,changed=false,preview=null;
+const S=()=>doc[mode],items=()=>[...S().nodes,...S().edges],get=id=>S().nodes.find(o=>o.id===id)||S().edges.find(o=>o.id===id),def=o=>o.k==='raw'?{...lib.raw,w:o.w,h:o.h,g:'<path fill="none" stroke-width="1.5" d="'+o.d+'"/>'}:lib[o.k],isLine=o=>!!o?.from,unit=()=>doc.units==='Metric'?['kg/h','°C','bar(a)','kW']:['lb/h','°F','psia','Btu/h'],fmt=m=>m==='PID'?'P&ID':'PFD',snap=x=>snapOn?Math.round(x/10)*10:Math.round(x),num=(p,arr=items())=>{let i=101;while(arr.some(o=>o.tag===p+'-'+i))i++;return p+'-'+i};
+function init(){doc={format:'Linecraft-1',name:'New project',units:'Metric',author:'',custom:[],PFD:{name:'Process flow',no:'100-PFD-001',rev:'A',nodes:[],edges:[]},PID:{name:'Piping & instrumentation',no:'100-PID-001',rev:'A',nodes:[],edges:[]}};lib={...base};mode='PFD'}
+function node(k,x,y,tag,name=''){let d=lib[k],o={id:uid(),k,x,y,tag:tag??num(d.p),name,angle:0,size:1,loc:d.loc||'',dx:0,dy:0};S().nodes.push(o);return o}
+function edge(a,b,type='Process',tag,pa='',pb=''){let o={id:uid(),from:a.id,to:b.id,type,tag:tag??num(type==='Process'?mode==='PFD'?'S':'L':type.slice(0,2).toUpperCase()),pa,pb,bend:0,dx:0,dy:0};S().edges.push(o);return o}
+function demo(){init();doc.name='Naphtha separation • Unit 100';S().name='Feed heating & flash separation';
+let a=node('in',110,340,'FEED','Naphtha'),b=node('pump',320,340,'P-101','Feed pump'),c=node('hx',540,340,'E-101','Feed heater'),d=node('vessel',780,340,'V-101','Flash drum'),e=node('out',1080,180,'GAS','To recovery'),f=node('out',1080,500,'LIQ','To storage');
+d.dx=-68;d.dy=-9;[[a,b,12000,35,2.2,'Liquid'],[b,c,12000,36,6,'Liquid'],[c,d,12000,125,5.5,'Mixed'],[d,e,3000,125,5.5,'Vapour','T','L'],[d,f,9000,125,5.5,'Liquid','B','L']].forEach(([u,v,flow,temp,pressure,phase,pa,pb],i)=>Object.assign(edge(u,v,'Process','S-10'+(i+1),pa,pb),{flow,temp,pressure,phase}));mode='PID';S().name='Feed transfer & flow control';
+a=node('in',100,410,'FEED','Naphtha');b=node('gate',245,410,'HV-101');c=node('pump',390,410,'P-101','Feed pump');d=node('check',545,410,'NRV-101');e=node('orifice',695,410,'FE-101');f=node('cv',885,410,'FV-101');let g=node('out',1080,410,'TO E-101','Heater inlet'),h=node('FT',695,250,'FT-101'),i=node('FIC',885,250,'FIC-101');[a,b,c,d,e,f].forEach((u,j)=>Object.assign(edge(u,[b,c,d,e,f,g][j],'Process','L-10'+(j+1)),{spec:'DEMO',bore:'DN80',service:'Feed'}));
+edge(e,h,'Impulse','IMP-101');edge(h,i,'Electrical','EL-101');Object.assign(edge(i,f,'Electrical','EL-102'),{dx:55});mode='PFD'}
+function notice(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(notice.t);notice.t=setTimeout(()=>$('toast').hidden=true,3600)}
+function backup(){changed=true;if(practice){$('dirty').textContent='PRACTICE';return}try{localStorage.setItem('linecraft-v1',JSON.stringify(doc));$('dirty').textContent='Local draft'}catch{$('dirty').textContent='Unsaved'} }
+function record(){stack.push([JSON.stringify(doc),mode]);if(stack.length>55)stack.shift();ahead=[];backup()}
+function commit(){backup();render()}
+function historyStep(n){let a=n===-1?stack:ahead,b=a===stack?ahead:stack;if(!a.length)return;learnEvent(n===-1?'undo':'redo');b.push([JSON.stringify(doc),mode]);let [s,m]=a.pop();doc=JSON.parse(s);restoreLib();switchTo(m);backup()}
+function restoreLib(){lib={...base};doc.custom.forEach(d=>lib[d.k]=customDef(d))}
+function switchTo(m){mode=m;sel=null;$('category').value='';$('search').value='';setTool('select');library();render();fit()}
+function thumb(d){return '<svg viewBox="-'+Math.max(52,d.w/2+6)+' -'+Math.max(50,d.h/2+12)+' '+Math.max(104,d.w+12)+' '+Math.max(100,d.h+24)+'"><g fill="white" stroke="#1c4258" color="#1c4258" stroke-width="3" stroke-linejoin="round">'+d.g+(d.loc?txt(d.p,6,17):'')+'</g></svg>'}
+function library(){let find=$('search').value.toLowerCase(),c=$('category'),val=c.value,groups=[...new Set(Object.values(lib).filter(d=>d.k!=="raw").map(d=>d.cat))];if(mode==='PID')groups.sort((a,b)=>rank(a)-rank(b));function rank(s){return ['Valves & protection','Instruments','Piping & fittings','Equipment','Logic & control','Flow & references'].indexOf(s)<0?8:['Valves & protection','Instruments','Piping & fittings','Equipment','Logic & control','Flow & references'].indexOf(s)}
+c.innerHTML='<option value="">All categories</option>'+groups.map(g=>'<option>'+esc(g)+'</option>').join('');c.value=groups.includes(val)?val:'';let count=0;
+$('cats').innerHTML=groups.map((g,i)=>{if(c.value&&c.value!==g)return '';let list=Object.values(lib).filter(d=>d.cat===g&&[d.n,d.cat,d.a,d.p].join(' ').toLowerCase().includes(find));count+=list.length;return list.length?'<details '+(find||c.value||i<2?'open':'')+'><summary>'+esc(g)+'<span>'+list.length+'</span></summary><div class="tiles">'+list.map(d=>'<button draggable="true" title="'+esc(d.n+' • '+d.p)+'" class="tile" data-k="'+d.k+'">'+thumb(d)+'<span>'+esc(d.loc?d.p+' · '+d.n:d.n)+'</span></button>').join('')+'</div></details>':''}).join('')||'<p>No matching symbols.</p>';$('count').textContent=count;
+document.querySelectorAll('.tile').forEach(b=>{b.onclick=()=>setTool('place',b.dataset.k);b.ondragstart=e=>e.dataTransfer.setData('text/plain',b.dataset.k)})}
+function bounds(o){let d=def(o),turn=o.angle%180!==0;return [(turn?d.h:d.w)*o.size/2,(turn?d.w:d.h)*o.size/2]}
+function port(o,p){let [w,h]=bounds(o);return [o.x+(p==='R'?w:p==='L'?-w:0),o.y+(p==='T'?-h:p==='B'?h:0)]}
+function route(l){let a=get(l.from),b=get(l.to),dx=b.x-a.x,dy=b.y-a.y,H=Math.abs(dx)>=Math.abs(dy),pa=l.pa||(H?dx>=0?'R':'L':dy>=0?'B':'T'),pb=l.pb||(H?dx>=0?'L':'R':dy>=0?'T':'B'),[x,y]=port(a,pa),[u,v]=port(b,pb),mx=(x+u)/2+l.bend,my=(y+v)/2+l.bend,h='LR'.includes(pa),j='LR'.includes(pb);
+if(b.k==='cv'&&pb==='T'&&!b.angle)v=b.y-40*b.size;let pts=[[x,y],...h===j?(h?[[mx,y],[mx,v]]:[[x,my],[u,my]]):h?[[u,y]]:[[x,v]],[u,v]];
+if(l.via)pts=[[x,y],...l.via,[u,v]];return pts.filter((p,i)=>!i||p[0]!==pts[i-1][0]||p[1]!==pts[i-1][1])}
+function labelPos(pts){if(pts.length===3&&pts[0][1]===pts[2][1])return [(pts[0][0]+pts[2][0])/2,pts[0][1]-14];let best=0,pos=pts[0];for(let i=1;i<pts.length;i++){let [x,y]=pts[i-1],[u,v]=pts[i],len=Math.hypot(u-x,v-y);if(len>best){best=len;pos=[(u+x)/2+(x===u?41:0),(y+v)/2+(x===u?5:-14)]}}return pos}
+function lineSVG(o,clean){let pts=route(o),[x,y]=labelPos(pts),[col,dash,w]=styles[o.type],active=o.id===sel&&!clean,pp=pts.join(' '),last=pts[pts.length-1],prev=pts[pts.length-2]||last,angle=Math.atan2(last[1]-prev[1],last[0]-prev[0])*180/Math.PI;let arrow=o.type!=='Boundary'&&o.type!=='Impulse'&&pts.length>1?'<g transform="translate('+last+') rotate('+angle+')" fill="'+col+'">'+path('M0 0-12-5V5Z')+'</g>':'';
+return '<g class="pipe" data-id="'+o.id+'">'+(!clean?'<polyline fill="none" stroke="'+(active?'#9ce1d4':'transparent')+'" stroke-width="16" points="'+pp+'"/>':'')+'<polyline class="ink" stroke="'+col+'" fill="none" stroke-width="'+w+'" stroke-dasharray="'+(dash||'none')+'" points="'+pp+'"/>'+arrow+(!o.hide?'<g data-label="1">'+txt(o.tag,y+o.dy,16,x+o.dx,600,col)+'</g>':'')+'</g>'}
+function symbolSVG(o,clean){let d=def(o),[w,h]=bounds(o),f=o.k==='text',active=o.id===sel&&!clean,loc=o.loc,ta=o.tag.split('-'),instrument=d.loc,inside=['in','out','link'].includes(o.k),mark=instrument?(loc==='DCS'?box(68,68):'')+d.g+(loc==='Field'?'':path('M-33 0H33')):'';
+let inner=f?txt(o.tag,6,20):instrument?mark: d.g;
+let label=f||o.hide||o.k==='joint'?'':instrument?txt(ta[0],-6,16)+txt(ta.slice(1).join('-'),19,16):inside?txt(o.tag,5,Math.min(16,120/Math.max(o.tag.length,1)),-5):txt(o.tag,h+26+(o.k==='pump'?10:0),19);
+let name=o.name&&!o.hide&&!f?txt(o.name,h+(inside||instrument?27:o.k==='pump'?58:48),16,0,400,'#566d80'):'';
+let ports=tool==='line'&&!clean?['L','R','T','B'].map((p,i)=>{let [x,y]=port(o,p);return '<circle data-port="'+p+'" cx="'+(x-o.x)+'" cy="'+(y-o.y)+'" r="6" fill="#0aa18a" stroke="white" stroke-width="2"/>'}).join(''):'';
+return '<g class="thing" data-id="'+o.id+'" transform="translate('+o.x+' '+o.y+')">'+(!clean&&o.k!=='raw'?'<rect x="'+(-w-8)+'" y="'+(-h-8)+'" width="'+(w*2+16)+'" height="'+(h*2+16)+'" rx="6" fill="'+(active?'#def6ef':'transparent')+'" stroke="'+(active||start?.id===o.id?'#079b83':'none')+'" stroke-width="2" stroke-dasharray="6 4"/>':'')+'<g class="sym" color="#193d55" transform="rotate('+o.angle+') scale('+o.size+')" fill="white" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+inner+'</g><g data-label="1" transform="translate('+o.dx+' '+o.dy+')">'+label+name+'</g>'+ports+'</g>'}
+function drawing(clean=false){let s=S(),a=s.edges.filter(o=>o.type==='Process'),u=unit(),table='';
+if(s.table!==false&&a.length&&a.length<=7){let rows=mode==='PFD'?[['Stream','tag'],['Flow • '+u[0],'flow'],['Temp • '+u[1],'temp'],['Pressure • '+u[2],'pressure'],['Phase','phase']]:[['Line','tag'],['Bore','bore'],['Class','spec'],['Service','service']],w=940/a.length;
+table='<g transform="translate(44 606)"><rect width="1112" height="'+rows.length*31+'" fill="white" stroke="#acbbc6"/>'+rows.map(([n,k],j)=>'<g transform="translate(0 '+j*31+')">'+(j===0?'<rect width="1112" height="31" fill="#e0efef"/>':'')+'<path d="M0 0H1112" stroke="#c7d3dc"/>'+txt(n,21,16,12,600,'#295069','start')+a.map((o,i)=>txt(o[k]||o[k]===0?o[k]:'—',21,16,172+w*(i+.5),j?400:700)).join('')+'</g>').join('')+'</g>'}
+return '<rect width="1200" height="840" fill="#fff"/>'+(!clean&&gridOn?'<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.05" fill="#cedbe4"/></pattern></defs><rect x="24" y="110" width="1152" height="675" fill="url(#dots)"/>':'')+'<rect x="22" y="22" width="1156" height="796" fill="none" stroke="#a4b7c4" stroke-width="1.5"/><path d="M22 112H1178M22 780H1178" stroke="#a4b7c4" fill="none"/>'+txt(mode==='PFD'?'PROCESS FLOW DIAGRAM':'PIPING & INSTRUMENTATION DIAGRAM',55,15,46,700,'#08766b','start')+txt(s.name,90,27,46,700,'#19354a','start')+txt(s.no,60,20,1150,600,'#203d55','end')+txt('REV  '+s.rev+'   /   DRAFT',90,16,1150,600,'#697c8d','end')+txt(doc.name+(doc.author?'   /   '+doc.author:''),805,15,44,600,'#53677a','start')+txt('FOR REVIEW ONLY   •   NTS   /   LINECRAFT',805,14,1152,600,'#53677a','end')+(s.showContact===false?'':txt('Linecraft contact  ·  '+productContact+'  ·  WhatsApp : '+productPhone,832,11.5,600,500,'#53677a'))+table+s.edges.map(o=>lineSVG(o,clean)).join('')+s.nodes.map(o=>symbolSVG(o,clean)).join('')+(preview&&!clean?'<path d="'+preview+'" stroke="#099684" stroke-width="3" stroke-dasharray="6 4" fill="none" pointer-events="none"/>':'')}
+function draw(){sheet.innerHTML=drawing();for(let [k,on] of [['grid',gridOn],['snap',snapOn]])$(k).classList.toggle('sel',on)}
+function position(){Object.assign(sheet.style,{left:X+'px',top:Y+'px',width:scale*1200+'px',height:scale*840+'px'});$('zoom').textContent=Math.round(scale*100)+'%'}
+function fit(){learnEvent('fit');let w=stage.clientWidth,h=stage.clientHeight;scale=Math.min((w-32)/1200,(h-68)/840);scale=Math.max(.1,scale);X=(w-scale*1200)/2;Y=(h-46-scale*840)/2;position()}
+function zoomBy(f,u=stage.clientWidth/2,v=stage.clientHeight/2){learnEvent('zoom');let z=Math.min(6,Math.max(.13,scale*f));X=u-(u-X)*z/scale;Y=v-(v-Y)*z/scale;scale=z;position()}
+function render(){draw();properties();$('project').textContent=doc.name+'  /  '+S().no;$('pfd').classList.toggle('active',mode==='PFD');$('pid').classList.toggle('active',mode==='PID');$('undo').disabled=!stack.length;$('redo').disabled=!ahead.length;$('rotate').disabled=$('duplicate').disabled=!get(sel)||isLine(get(sel));$('del').disabled=!get(sel);$('issues').textContent=problems().length||'✓'}
+function setTool(t,k=null){tool=t;pending=k;start=null;preview=null;stage.className=t==='pan'?'pan':t==='select'?'':'placing';document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('sel',b.dataset.tool===t));document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('sel',b.dataset.k===k));$('hint').textContent=({select:'Drag to move  ·  Wheel to zoom  ·  Space + drag to pan  ·  F to fit',pan:'Drag the sheet to pan • Esc to select',line:'Click a symbol or green port, then a destination. Click blank space for a junction.',place:'Click to place '+(lib[k]?.n||'')+' • Drop on a pipe to insert • Esc to cancel',note:'Click the sheet to add text'})[t];draw()}
+function selectItem(id){sel=id;setTool('select');render()}
+function properties(){let o=get(sel),s=S(),r=$('right'),line=isLine(o),d=o&&!line?def(o):null,u=unit();
+function field(n,k,obj=o,opts=null){let v=obj[k]??'',id=obj===doc?'doc':obj===s?'sheet':'item';return '<label>'+esc(n)+(opts?'<select':'<input value="'+esc(v)+'" maxlength="100"')+' data-src="'+id+'" data-key="'+k+'">'+(opts?opts.map(t=>'<option '+(t===v?'selected':'')+' value="'+esc(t)+'">'+esc(t||'Auto')+'</option>').join('')+'</select>':'')+'</label>'}
+const pair=(a,b)=>'<div class="pair">'+a+b+'</div>',sep='<div class="rule"></div>';
+let html='<div class="row"><h3>'+(o?'Properties':'Drawing details')+'</h3><div class="push"></div><button data-i="help" title="Help for these properties" onclick="contextHelp()"></button>'+(o?'<button data-i="x" onclick="selectItem(null)"></button>':'<span class="badge">'+fmt(mode)+'</span>')+'</div>';
+if(!o)html+=field('Project','name',doc)+field('Drawing title','name',s)+field('Drawing number','no',s)+pair(field('Revision','rev',s),field('Units','units',doc,['Metric','US']))+field('Prepared by','author',doc)+sep+'<h4>Sheet overview</h4><div class="row">Symbols<div class="push"></div><b>'+s.nodes.length+'</b></div><div class="row">Connections<div class="push"></div><b>'+s.edges.length+'</b></div><button class="outline" onclick="register()" data-i="table">'+(mode==='PFD'?'Stream table':'Line & tag registers')+'</button>'+(mode==='PFD'?'<button class="outline" onclick="massReview()">Mass flow review</button>':'')+'<button class="outline" onclick="record();S().table=S().table===false;commit()">'+(s.table===false?'Show':'Hide')+' sheet table</button><small>Table appears for 1–7 process lines. Use Data for the full register.</small><button class="outline" onclick="record();S().showContact=S().showContact===false;commit()">'+(s.showContact===false?'Show':'Hide')+' software contact on sheet</button>';
+else{html+='<div class="kicker">'+esc(line?'Connection':d.n)+'</div>'+field(o.k==='text'?'Text':'Tag / reference','tag');
+if(line){html+=field('Line type','type',o,Object.keys(styles))+'<div class="panel">'+esc(get(o.from).tag)+' → '+esc(get(o.to).tag)+'</div>'+pair(field('Start port','pa',o,['','L','R','T','B']),field('End port','pb',o,['','L','R','T','B']))+field('Route offset (sheet units)','bend')+'<button class="outline" onclick="reverseLine()">Reverse direction</button><button class="outline" onclick="endpoints()">Reconnect endpoints</button>'+field('Service','service');if(mode==='PFD')html+=field('Mass flow ('+u[0]+')','flow')+pair(field('Temp ('+u[1]+')','temp'),field('P ('+u[2]+')','pressure'))+field('Phase','phase')+field('Composition / basis','composition');else html+=pair(field('Bore','bore'),field('Piping class','spec'))+field('Insulation / tracing','insulation')+field('Parent line / loop','parent')}
+else{if(o.k!=='text')html+=field('Description','name');html+=pair(field('X','x'),field('Y','y'))+pair(field('Scale','size'),field('Angle','angle',o,[0,90,180,270]));if(d.loc)html+=field('Location','loc',o,['Field','Panel','DCS'])+field('Loop number','loop')+field('Range & units','range');if(d.cat==='Valves & protection')html+=field('Normal / fail position','fail')+field('Valve class','spec');if(o.k==='link')html+=field('Target sheet / tag','ref');if(mode==='PFD'&&!d.loc)html+=field('Duty ('+u[3]+')','duty');if(o.k==='raw')html+='<button class="outline" onclick="editRaw()">Edit polyline points</button>'}
+html+=field('Notes / document reference','notes')+sep+pair(field('Label ΔX','dx'),field('Label ΔY','dy'))+'<button class="outline" onclick="record();get(sel).hide=!get(sel).hide;commit()">'+(o.hide?'Show':'Hide')+' label</button><button class="danger" data-i="delete" onclick="removeItem()">Delete</button>'}
+r.innerHTML=html;decorate();r.querySelectorAll('[data-key]').forEach(el=>el.onchange=()=>{let obj=el.dataset.src==='doc'?doc:el.dataset.src==='sheet'?s:o,k=el.dataset.key,v=el.value.trim();if(['x','y','dx','dy','angle','size','bend'].includes(k)){v=Number(v);if(!Number.isFinite(v)||Math.abs(v)>5000||k==='size'&&(v<.05||v>20)){notice('Enter a valid value. Scale range is 0.05–20.');properties();return}}
+if(k==='units'&&!confirm('This changes unit labels on both sheets without converting values. Proceed?')){properties();return}record();obj[k]=v;if(k==='units')learnEvent('units:'+v);backup();draw();$('undo').disabled=false;$('redo').disabled=true;$('issues').textContent=problems().length||'✓';$('project').textContent=doc.name+'  /  '+s.no;if(['units','type'].includes(k))properties()})}
+function endpoints(){
+let o=get(sel);const list=id=>S().nodes.map(n=>'<option value="'+n.id+'" '+(n.id===id?'selected':'')+'>'+esc(n.tag+' • '+def(n).n)+'</option>').join('');
+popup('Reconnect line','<label>From<select id="startNode">'+list(o.from)+'</select></label><label>To<select id="endNode">'+list(o.to)+'</select></label><button class="key" id="applyRoute">Apply connection</button>');
+$('applyRoute').onclick=()=>{if($('startNode').value===$('endNode').value)return alert('Choose two different symbols.');record();o.from=$('startNode').value;o.to=$('endNode').value;o.pa=o.pb='';learnEvent('reconnect');modal.close();commit()}}
+function reverseLine(){let o=get(sel);record();[o.from,o.to,o.pa,o.pb]=[o.to,o.from,o.pb,o.pa];commit()}
+function rotateItem(){let o=get(sel);if(o&&!isLine(o)){record();o.angle=(o.angle+90)%360;commit()}}
+function duplicateItem(){let o=get(sel);if(!o||isLine(o))return;record();let v=clone(o);v.id=uid();v.x+=40;v.y+=50;if(v.k!=='text')v.tag=num(def(o).p);S().nodes.push(v);sel=v.id;commit()}
+function removeItem(){if(!sel)return;let s=S(),n=s.edges.filter(e=>e.from===sel||e.to===sel).length;if(n&&!confirm('Remove this symbol and '+n+' connected line(s)?'))return;record();s.nodes=s.nodes.filter(o=>o.id!==sel);s.edges=s.edges.filter(o=>![o.id,o.from,o.to].includes(sel));sel=null;setTool('select');commit()}
+function pt(e){let b=sheet.getBoundingClientRect();return [snap((e.clientX-b.x)/scale),snap((e.clientY-b.y)/scale)]}
+function place(k,x,y,target){if(!Object.prototype.hasOwnProperty.call(lib,k)||k==='raw')return;record();let v=node(k,x,y),l=get(target);if(k==='text')v.tag='New note';if(isLine(l)&&!['text','in','out'].includes(k)){let q=clone(l);q.id=uid();q.from=v.id;q.pa='';q.tag=num(mode==='PFD'?'S':'L');l.to=v.id;l.pb='';S().edges.push(q);notice('Line split. Review both tags and inherited properties.')}sel=v.id;setTool('select');commit();if(k==='text')$('right').querySelector('input').select()}
+stage.ondragover=e=>e.preventDefault();stage.ondrop=e=>{e.preventDefault();if(sheet.contains(e.target))place(e.dataTransfer.getData('text/plain'),...pt(e),e.target.closest('[data-id]')?.dataset.id)};
+stage.onwheel=e=>{e.preventDefault();let r=stage.getBoundingClientRect();zoomBy(e.deltaY>0?.88:1.13,e.clientX-r.left,e.clientY-r.top)};
+stage.onpointerdown=e=>{if(e.target.closest('.tools')||e.button===2)return;let [x,y]=pt(e),id=e.target.closest('[data-id]')?.dataset.id,o=get(id),port=e.target.dataset.port||'',label=e.target.closest('[data-label]');let pan=space||tool==='pan'||e.button===1;if(!pan&&!sheet.contains(e.target))return;
+if(!pan&&['place','note'].includes(tool)){place(pending||'text',x,y,id);return}
+if(!pan&&tool==='line'){if(isLine(o)){notice('Place a junction on the pipe first to create a branch.');return}if(o&&start?.id===id)return;if(!o||start)record();if(!o)o=node('joint',x,y);if(!start){start={id:o.id,port};$('hint').textContent='Select destination for '+o.tag+' • Esc to cancel';if(!id)backup();draw()}else{sel=edge(get(start.id),o,$('styleLine').value,undefined,start.port,port).id;setTool('select');commit()}return}
+if(!pan){sel=id||null;render();$('right').scrollTop=0;if(!o)return}
+stage.setPointerCapture(e.pointerId);drag={pan,o,label:!!label||isLine(o),x:e.clientX,y:e.clientY,X,Y,ox:o?.x,oy:o?.y,dx:o?.dx,dy:o?.dy}}
+stage.onpointermove=e=>{let [x,y]=pt(e);$('coords').textContent=x+' , '+y;if(start){let o=get(start.id);preview='M'+o.x+' '+o.y+'H'+x+'V'+y;draw()}let z=drag;if(!z)return;let a=e.clientX-z.x,b=e.clientY-z.y;if(z.pan){if(Math.abs(a)+Math.abs(b)>2)learnEvent('pan');X=z.X+a;Y=z.Y+b;position();return}if(!z.moved&&Math.hypot(a,b)<3)return;if(!z.moved){record();z.moved=true}if(z.label){z.o.dx=snap(z.dx+a/scale);z.o.dy=snap(z.dy+b/scale)}else{z.o.x=snap(z.ox+a/scale);z.o.y=snap(z.oy+b/scale)}draw()};
+stage.onpointerup=stage.onpointercancel=()=>{if(drag?.moved)commit();drag=null};
+document.onkeydown=e=>{if(e.key==='F1'||e.key==='F2'){e.preventDefault();if(e.key==='F1')help();else tutorialHub();return}if(modal.open||e.target.matches('input,select,textarea')||(e.key===' '&&e.target.closest('button,a,summary')))return;let k=e.key.toLowerCase();if(e.ctrlKey||e.metaKey){let fn={s:save,z:()=>historyStep(e.shiftKey?1:-1),y:()=>historyStep(1),d:duplicateItem,o:()=>file.click(),p:()=>printSheet()}[k];if(fn){e.preventDefault();fn()}return}if(k===' '){space=true;e.preventDefault()}else if(k==='escape'){selectItem(null)}else if(k==='delete')removeItem();else if(k==='r')rotateItem();else if(k==='f')fit();else if(k==='c')setTool('line');else if(k==='v')setTool('select');else if(k.startsWith('arrow')&&sel&&!isLine(get(sel))){e.preventDefault();record();let o=get(sel),m=e.shiftKey?10:1;o.x+=m*((k==='arrowright')-(k==='arrowleft'));o.y+=m*((k==='arrowdown')-(k==='arrowup'));learnEvent('nudge');commit()}};
+document.onkeyup=e=>{if(e.key===' ')space=false};window.onblur=()=>space=false;
+
+function popup(title,body,w=510){modal.style.width=w+'px';modal.innerHTML='<div class="row"><h2>'+esc(title)+'</h2><div class="push"></div><button onclick="modal.close()" data-i="x"></button></div><div class="body">'+body+'</div>';decorate();if(!modal.open)modal.showModal();modal.scrollTop=0}
+const productContact='Manish V. Shah, Vadodara, India', productPhone='+91 94299 26447';
+function about(){popup('About Linecraft','<div class="row"><span class="badge">Version 0.2.0</span><small>Process CAD for PFD &amp; P&amp;ID</small></div><div class="contact-card"><h4>Product contact</h4><h2>'+esc(productContact.split(',')[0])+'</h2><div>Vadodara, India</div><a href="https://wa.me/919429926447" target="_blank" rel="noopener noreferrer">WhatsApp : '+esc(productPhone)+'</a><small>Opens WhatsApp only when selected. Internet access is needed for messaging.</small></div><div class="panel">Offline drawing and review software. Evaluation build for petrochemical and refinery engineering. Check project standards and obtain engineering review before issuing a drawing.</div><button class="outline" onclick="help()">Open Help &amp; reference</button>')}
+
+function newDoc(){popup('New project','<p>Save any current work first. A new project replaces both sheets.</p><label>Project name<input id="newName" value="Untitled project"></label><button class="key" onclick="resetProject(false)">Create blank PFD and P&amp;ID</button><button class="outline" onclick="resetProject(true)">Load the separator example</button>'+(practice?'<small>Practice is isolated; your original local recovery draft is not opened here.</small>':'<button class="outline" onclick="recover()">Restore last local draft</button>'))}
+function resetProject(sample){record();if(sample){demo();learnEvent('example')}else{init();doc.name=$('newName').value.trim()||'Untitled project'}modal.close();switchTo('PFD');backup()}
+function seed(){if(!doc.PFD.nodes.length)return notice('Place PFD symbols first.');if(!confirm('Replace the P&ID with an independent copy of the PFD? Review line numbers, instruments and specifications after copying.'))return;record();let s=doc.PID;s.nodes=clone(doc.PFD.nodes);s.edges=clone(doc.PFD.edges);s.edges.forEach((o,i)=>{o.parent=o.tag;o.tag='L-'+(101+i)});switchTo('PID');backup()}
+function problems(){let list=[],tags=new Set(),s=S();for(let o of items()){let flag=n=>list.push([o.id,n]),k=o.tag.trim().toUpperCase();if(o.k!=='text'&&o.k!=='raw'){if(!k)flag('Missing tag');else if(tags.has(k))flag('Duplicate tag');tags.add(k)}
+if(isLine(o)){if(o.type==='Process'){if(mode==='PFD'&&['flow','temp','pressure'].some(f=>o[f]==null||o[f]===''||!Number.isFinite(+o[f])))flag('Review flow, temperature or pressure');if(mode==='PID'&&(!o.bore||!o.spec))flag('Add bore and piping class')}continue}
+if(o.k==='raw')continue;let [w,h]=bounds(o);if(o.x-w<22||o.x+w>1178||o.y-h<112||o.y+h>780)flag('Outside drawing area');if(o.k!=='text'&&!s.edges.some(e=>[e.from,e.to].includes(o.id)))flag('Unconnected symbol');if(o.k==='link'&&!o.ref)flag('Add target sheet reference');if(o.k==='joint'&&s.edges.filter(e=>[e.from,e.to].includes(o.id)).length<2)flag('Open junction')}
+return list}
+function massReview(){
+learnEvent('massReview');let data=[];
+for(let obj of S().nodes){
+let ins=S().edges.filter(l=>l.to===obj.id&&l.type==='Process'),outs=S().edges.filter(l=>l.from===obj.id&&l.type==='Process');
+if(!ins.length||!outs.length)continue;
+let sum=ls=>ls.every(q=>String(q.flow??'').trim()!==''&&Number.isFinite(+q.flow)&&+q.flow>=0)?ls.reduce((n,q)=>n+Number(q.flow),0):null;
+let a=sum(ins),b=sum(outs),fmt=n=>n==null?'Incomplete':+n.toFixed(5);
+data.push('<tr><td><button class="link" onclick="focusItem(\''+obj.id+'\')">'+esc(obj.tag)+'</button></td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+fmt(a===null||b===null?null:a-b)+'</td></tr>')}
+popup('Mass flow review','<p>For each symbol with incoming and outgoing process streams, compare the entered totals in '+unit()[0]+'. Positive difference means more flow enters than leaves.</p><table><tr><th>Tag</th><th>In</th><th>Out</th><th>In − out</th></tr>'+data.join('')+'</table><small>Assumes steady state and all relevant process streams shown. Excludes utility and signal lines. No phase, component or energy balance is calculated. An empty table means there are no two-sided process connections.</small>',620)}
+function check(){let a=problems();learnEvent('check');if(a.some(r=>r[1]==='Duplicate tag'))learnEvent('check:duplicate');popup('Drawing checks • '+fmt(mode),'<p>'+a.length+' drafting issues. Select a row to edit. This check does not verify process safety, design adequacy or standards compliance.</p>'+a.map(([id,msg])=>'<button class="action" onclick="focusItem(\''+id+'\')"><b>'+esc(get(id).tag||'Untitled')+'</b> '+esc(msg)+'</button>').join(''))}
+function focusItem(id){modal.close();selectItem(id);let o=get(id),[x,y]=isLine(o)?labelPos(route(o)):[o.x,o.y];scale=Math.max(1,scale);X=stage.clientWidth/2-x*scale;Y=stage.clientHeight/2-y*scale;position()}
+function register(kind='lines'){learnEvent('register:'+kind);let s=S(),u=unit(),rows=kind==='lines'?s.edges:s.nodes.filter(o=>kind==='symbols'||(kind==='instruments'?def(o).loc:kind==='valves'?def(o).cat==='Valves & protection':false)),fields=kind==='lines'?{tag:'Tag',type:'Type',from:'From',to:'To',service:'Service',...(mode==='PFD'?{flow:'Flow '+u[0],temp:'T '+u[1],pressure:'P '+u[2],phase:'Phase',composition:'Composition'}:{bore:'Bore',spec:'Class',insulation:'Insulation',parent:'Parent'}),notes:'Notes'}:{tag:'Tag',k:'Symbol',name:'Description',...(mode==='PID'?{loop:'Loop',loc:'Location',range:'Range',fail:'Normal / fail',spec:'Class',ref:'Target'}:{duty:'Duty '+u[3]}),notes:'Notes'};
+let keys=Object.keys(fields),val=(o,k)=>k==='k'?def(o).n:['from','to'].includes(k)?get(o[k]).tag:o[k]??'';
+popup(fmt(mode)+' data','<div class="row">'+['lines','symbols','instruments','valves'].map((k,i)=>'<button class="'+(kind===k?'sel':'outline')+'" onclick="register(\''+k+'\')">'+[mode==='PFD'?'Streams':'Lines','All symbols','Instruments','Valves'][i]+'</button>').join('')+'<div class="push"></div><button class="key" id="csv">Export CSV</button></div><div style="overflow:auto;max-height:53vh"><table><thead><tr><th></th>'+Object.values(fields).map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+rows.map((o,i)=>'<tr><td><button class="link" onclick="focusItem(\''+o.id+'\')">Find</button></td>'+keys.map(k=>'<td>'+(['from','to','k','type','loc'].includes(k)?esc(val(o,k)):'<input maxlength="100" data-row="'+i+'" data-key="'+k+'" value="'+esc(val(o,k))+'">')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><small>'+rows.length+' records. Changes apply when you leave a cell. Use Find to edit symbol and connection settings.</small>',1150);
+modal.querySelectorAll('[data-row]').forEach(el=>el.onchange=()=>{record();rows[el.dataset.row][el.dataset.key]=el.value.trim();commit()});$('csv').onclick=()=>download(kind+'.csv','\ufeff'+[Object.values(fields),...rows.map(o=>keys.map(k=>val(o,k)))].map(row=>row.map(v=>'"'+String(v).replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv')}
+function legend(used=false){learnEvent('legend');learnEvent(used?'legend:used':'legend:all');let defs=Object.values(lib).filter(d=>d.k!=="raw").filter(d=>!used||S().nodes.some(o=>o.k===d.k)),body='<p>Linecraft drafting conventions • Verify against the owner’s legend before use. Field instruments use circles, panels add a bar, and DCS adds a square.</p><h3>Connections</h3><div class="legend">'+Object.entries(styles).filter(([k])=>!used||S().edges.some(e=>e.type===k)).map(([k,[c,d,w]])=>'<div><svg><path d="M0 24H57" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+(d||'none')+'"/></svg>'+k+'</div>').join('')+'</div>'+[...new Set(defs.filter(d=>d.k!=="raw").map(d=>d.cat))].map(c=>'<h3>'+esc(c)+'</h3><div class="legend">'+defs.filter(d=>d.cat===c).map(d=>'<div>'+thumb(d)+'<span><b>'+esc(d.p)+'</b><br>'+esc(d.n)+'</span></div>').join('')+'</div>').join('');
+popup('Symbol & line legend','<div class="row"><button class="outline" onclick="legend('+!used+')">'+(used?'Show entire library':'Only used on this sheet')+'</button><button class="key" id="plotLegend">Print / PDF</button></div>'+body,970);$('plotLegend').onclick=()=>{learnEvent('print:legend');modal.close();$('print').className='';$('print').innerHTML='<h2>'+esc(S().no)+' • '+(used?'Sheet':'Library')+' legend</h2>'+(S().showContact===false?'':'<p>Linecraft contact · '+esc(productContact)+' · WhatsApp : '+esc(productPhone)+'</p>')+body;window.print()}}
+function customDef(d){return {...d,cat:'Custom',w:100,h:100,g:path(d.d)}}
+function validPath(s){return typeof s==='string'&&s.length<18000&&/^[Mm][MmLlHhVvZzQqCcSsTtAa0-9eE., +\-]*$/.test(s)}
+function custom(){learnEvent('custom');popup('Create a project symbol','<div class="pair"><label>Name<input id="cn" value="Custom equipment" maxlength="42"></label><label>Tag prefix<input id="cp" value="EQ" maxlength="10"></label></div><small>Click grid points to draw an outline. The four centre marks are the connection ports. Use New stroke for separate details.</small><svg id="sketch" style="margin:auto;cursor:crosshair" width="270" height="270" viewBox="-55 -55 110 110"></svg><div class="row"><button class="outline" id="lift">New stroke</button><button class="outline" id="closePath">Close shape</button><button class="outline" id="back">Undo point</button></div><button class="key" id="create">Add to library</button>');
+let cmds=[],lift=true;let paint=()=>$('sketch').innerHTML='<defs><pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse"><circle r=".5" fill="#93acbd"/></pattern></defs><rect x="-50" y="-50" width="100" height="100" fill="url(#dot)" stroke="#c3d2dc"/><path d="M-50 0h3M50 0h-3M0-50v3M0 50v-3" stroke="#088776" stroke-width="2"/><path stroke="#1c4052" stroke-width="2" fill="none" d="'+cmds.join(' ')+'"/>';paint();$('sketch').onclick=e=>{let r=$('sketch').getBoundingClientRect(),v=a=>Math.max(-50,Math.min(50,Math.round((a/270*110-55)/5)*5));cmds.push((lift||!cmds.length?'M':'L')+v(e.clientX-r.x)+' '+v(e.clientY-r.y));lift=false;paint()};$('lift').onclick=()=>lift=true;$('closePath').onclick=()=>{if(cmds.length)cmds.push('Z');lift=true;paint()};$('back').onclick=()=>{cmds.pop();lift=false;paint()};$('create').onclick=()=>{if(cmds.length<2||!cmds.some(s=>s.startsWith('L')))return alert('Draw at least one segment.');record();let d={k:'user'+uid(),n:$('cn').value,p:$('cp').value,d:cmds.join(' ')};doc.custom.push(d);lib[d.k]=customDef(d);modal.close();$('search').value='';library();$('category').value='Custom';library();setTool('place',d.k);commit()}}
+function download(ext,content,mime='application/octet-stream',fileName=''){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=fileName||(practice?'Practice_':'')+S().no.replace(/[^a-z0-9_-]/gi,'_')+'-Rev'+S().rev.replace(/[^a-z0-9_-]/gi,'_')+'.'+ext;document.body.appendChild(a);a.click();learnEvent('download:'+ext);a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function save(){download('lcp',JSON.stringify(doc,null,2),'application/json');changed=false;$('dirty').textContent=practice?'PRACTICE':'Save requested';notice('Check your downloads for the editable .lcp project.')}
+function exportsMenu(){popup('Export drawing','<button class="action" onclick="modal.close();printSheet()">Print / Save as PDF · Current sheet</button><button class="action" onclick="modal.close();exportSVG()">SVG · Current sheet with both sheets embedded</button><button class="action" onclick="modal.close();exportDXF()">DXF · Flattened 2D geometry and text</button><button class="action" onclick="register()">CSV · Choose data register</button><button class="action" onclick="legend(true)">Drawing legend · Print / PDF</button><small>Use Save for fully editable projects. DXF approximates curves and discards engineering objects. SVG includes the full project, including notes.</small>')}
+function wrap(content){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840">'+content+'</svg>'}
+function printSheet(){learnEvent('print');$('print').className='';$('print').innerHTML=wrap(drawing(true));window.print()}
+function exportSVG(){download('svg',wrap('<metadata id="linecraft">'+esc(JSON.stringify(doc))+'</metadata>'+drawing(true)),'image/svg+xml')}
+function verify(d){let bad=()=>{throw Error('Invalid or unsupported Linecraft data')},safe=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(s),numeric=v=>Number.isFinite(v)&&Math.abs(v)<1e6;
+if(!d||typeof d.name!=='string'||d.format!=='Linecraft-1'||!Array.isArray(d.custom)||d.custom.length>1000)bad();let keys=new Set(Object.keys(base));for(let c of d.custom){if(!safe(c.k)||!c.k.startsWith('user')||!validPath(c.d)||keys.has(c.k))bad();keys.add(c.k)}
+for(let m of ['PFD','PID']){let s=d[m],ids=new Set();if(!Array.isArray(s.nodes)||!Array.isArray(s.edges)||s.nodes.length+s.edges.length>15000)bad();for(let o of [...s.nodes,...s.edges]){if(typeof o.k!=='undefined'&&typeof o.k!=='string'||!safe(o.id)||ids.has(o.id)||typeof o.tag!=='string'||![o.dx,o.dy].every(numeric))bad();ids.add(o.id)}
+let nodes=new Set(s.nodes.map(o=>o.id));for(let o of s.nodes){if(!keys.has(o.k)||o.from||![o.x,o.y,o.size,o.angle].every(numeric))bad();if(o.k==='raw'&&(!validPath(o.d)||![o.w,o.h].every(numeric)))bad()}
+for(let e of s.edges)if(typeof e.type!=='string'||!nodes.has(e.from)||!nodes.has(e.to)||!Object.prototype.hasOwnProperty.call(styles,e.type)||!numeric(e.bend)||e.via)bad()}return d}
+function loadDoc(data){verify(data);record();doc=data;restoreLib();modal.close();switchTo(mode);backup()}
+function recover(){if(practice){notice('Exit practice before opening your local recovery draft.');return}try{let v=localStorage.getItem('linecraft-v1');if(!v)throw Error();loadDoc(JSON.parse(v))}catch{alert('No valid local draft. Open a saved .lcp file.')}}
+file.onchange=async()=>{let token=practice?.token||null;let f=file.files[0];file.value='';if(!f)return;try{if(f.size>15000000)throw Error('File exceeds 15 MB.');let s=await f.text();if((practice?.token||null)!==token)return;if(/\.dxf$/i.test(f.name))return importDXF(s);if(/\.svg$/i.test(f.name))s=new DOMParser().parseFromString(s,'image/svg+xml').querySelector('metadata#linecraft')?.textContent;if(!s)throw Error('Only SVG exported by Linecraft contains editable project data.');let d=verify(JSON.parse(s));if(confirm('Replace both sheets with '+f.name+'?')){loadDoc(d);learnEvent('open:native')}}catch(e){alert('Cannot open file. '+e.message)}};
+function exportDXF(){let parts=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','0','ENDSEC','0','SECTION','2','ENTITIES'];let root=$('print');root.className='';root.style.cssText='display:block;position:fixed;left:-5000px;top:0';root.innerHTML=wrap(drawing(true));let svg=root.firstElementChild;
+for(let el of svg.querySelectorAll('path,rect,circle,polyline,text')){let m=el.getCTM(),pt=(x,y)=>new DOMPoint(x,y).matrixTransform(m),layer=el.closest('.thing')?'SYMBOL':el.closest('.pipe')?'LINES':'SHEET',n=v=>v.toFixed(4);
+if(el.tagName==='text'){let b=el.getBBox(),a=pt(b.x,+el.getAttribute('y'));parts.push(0,'TEXT',8,layer,10,n(a.x),20,n(840-a.y),40,n(+el.getAttribute('font-size')*.72*Math.hypot(m.a,m.b)),1,el.textContent.replace(/[^ -~]/g,' '),50,n(-Math.atan2(m.b,m.a)*180/Math.PI));continue}
+let len=el.getTotalLength(),count=Math.ceil(len/1.6),p=null,a=null;
+function segment(a,b){if(a&&b&&Math.hypot(b.x-a.x,b.y-a.y)>.001)parts.push(0,'LINE',8,layer,10,n(a.x),20,n(840-a.y),11,n(b.x),21,n(840-b.y))}
+for(let i=0;i<=count&&count;i++){let t=el.getPointAtLength(i*len/count),q=pt(t.x,t.y);
+if(!a||Math.hypot(q.x-p.x,q.y-p.y)>2.3*Math.hypot(m.a,m.b)){segment(a,p);a=q}
+else if(Math.abs((p.x-a.x)*(q.y-p.y)-(p.y-a.y)*(q.x-p.x))>.025){segment(a,p);a=p}p=q}segment(a,p)}
+root.style.cssText='';root.innerHTML='';parts.push(0,'ENDSEC',0,'EOF');download('dxf',parts.join('\r\n')+'\r\n','application/dxf')}
+function importDXF(s){let lines=s.replace(/^\uFEFF/,'').split(/\r?\n/),active=false,a=[],skipped=new Set(),r;
+for(let i=0;i<lines.length-1;i+=2){let code=+lines[i],v=lines[i+1].trim();if(code===2&&v==='ENTITIES'){active=true;continue}if(!active)continue;if(!code){if(v==='ENDSEC')break;r={t:v,p:[]};a.push(r);continue}if(!r)continue;r[code]=v;if(code===10)r.p.push([+v,0]);if(code===20&&r.p.length)r.p[r.p.length-1][1]=+v}
+let shapes=[],x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+for(let b of a){let pts=b.p;if(b.t==='LINE')pts.push([+b[11],+b[21]]);else if(b.t==='LWPOLYLINE'){if(+b[70]&1)pts.push(pts[0])}else if(['CIRCLE','ARC'].includes(b.t)){let [x,y]=pts[0],s=+b[50]||0,end=b.t==='CIRCLE'?360:+b[51];if(end<=s)end+=360;pts=Array.from({length:49},(_,i)=>{let ang=(s+(end-s)*i/48)*Math.PI/180;return [x+b[40]*Math.cos(ang),y+b[40]*Math.sin(ang)]})}else if(b.t!=='TEXT'){skipped.add(b.t);continue}
+if(!pts.length||pts.length>800||!pts.every(p=>p.every(t=>Number.isFinite(t)))){skipped.add(b.t);continue}
+for(let [x,y] of pts){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}shapes.push({pts,b})}
+if(!shapes.length||shapes.length>14000)throw Error('Expected 1–14,000 supported ASCII DXF entities.');if(!confirm('Replace current sheet with '+shapes.length+' geometry objects, scaled to fit? No plant tags or connections inferred. Unsupported: '+([...skipped].join(', ')||'none detected')+'. Units, blocks, bulges, styles and layers are not preserved.'))return;
+record();S().nodes=[];S().edges=[];S().table=false;let sc=Math.min(1060/(x1-x0||1),610/(y1-y0||1));shapes.forEach(({pts,b},i)=>{let points=pts.map(([x,y])=>[600+(x-(x0+x1)/2)*sc,442-(y-(y0+y1)/2)*sc]);let [x,y]=points[0];if(b.t==='TEXT'){let v=node('text',x,y,b[1]||'');v.size=Math.min(10,Math.max(.1,(+b[40]||10)*sc/20));v.angle=-(+b[50]||0);v.x+=v.tag.length*v.size*5;return}let o=node('raw',x,y,'DX-'+i);setPoints(o,points);o.hide=true});sel=null;setTool('select');commit();fit();learnEvent('open:dxf')}
+function setPoints(o,points){let xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);o.x=(Math.max(...xs)+Math.min(...xs))/2;o.y=(Math.max(...ys)+Math.min(...ys))/2;o.w=Math.max(...xs)-Math.min(...xs);o.h=Math.max(...ys)-Math.min(...ys);o.d='M'+points.map(([x,y])=>(x-o.x).toFixed(3)+' '+(y-o.y).toFixed(3)).join('L')}
+function editRaw(){let o=get(sel),points=prompt('Local path in SVG notation. M starts, L draws.',o.d);if(points&&validPath(points)){record();o.d=points;commit()}}
+// Linecraft Learning Center. This module is embedded in the standalone HTML.
+const learnVersion='0.2.0';
+const topic=(id,group,title,summary,steps,tip,lesson='',terms='')=>({id,group,title,summary,steps,tip,lesson,terms});
+const helpTopics=[
+topic('start','Getting started','Welcome to Linecraft','Linecraft is a two-sheet drafting and review tool for process engineers. You can draw from scratch, edit a saved project, and learn using the same drawing tools.',[
+'Every time the application loads, choose Start tutorials, Open Help, or Enter workspace. Enter workspace preserves the drawing already loaded.',
+'Use Tutorials on the top bar to choose a guided lesson. Its separate practice project keeps your open project intact; practice changes do not update its recovery draft.',
+'Use Help at any time (F1) for a searchable reference. Tutorials (F2) opens the lesson library.',
+'Click the name or version at the bottom for software information and the WhatsApp contact.'
+],'The first launch shows a separator example. A valid local draft is restored on later loads. Save a separate .lcp file before relying on recovery.','orientation','welcome startup about support manish'),
+topic('pfd-pid','Getting started','PFD versus P&ID','A process flow diagram (PFD) summarizes the main route of material and major equipment. A piping and instrumentation diagram (P&ID) adds piping, instruments, valves and control connections.',[
+'Start in PFD for major equipment, feeds, products and stream conditions.',
+'Switch to P&ID for individual piping segments, service, size, class, instruments and control signals.',
+'Use the two tabs above the canvas. Both sheets belong to the same .lcp project, with their own drawing numbers and revisions.',
+'Tags identify drawing objects. The project is a small independent pair of sheets; the software does not maintain a plant-wide database.'
+],'A PFD is not an installation drawing. Review actual engineering design, applicable standards and the owner legend before any drawing is issued.','first-pfd','process flow diagram piping instrumentation difference refinery petrochemical'),
+topic('interface','Getting started','Explore the workspace','The left panel is the symbol palette, the middle is the drawing sheet and the right panel contains properties. The upper bar manages files and the toolbar edits objects.',[
+'Top bar: New, Open, Save, Export, Help and Tutorials.',
+'Toolbar: Undo, Redo, Select, Pan, Connect, connection type, Text, Rotate, Duplicate, Delete, Data, Legend and Check. At smaller window sizes some buttons show icons.',
+'Tabs: PFD, P&ID and Copy PFD. Click the project title or blank paper to show Drawing details.',
+'Lower-right zoom tools: minus, plus and Fit sheet. Bottom bar: hints, coordinates, Grid, Snap and product contact.',
+'The right-side panel changes to show the selected symbol or line. Press Tab or click outside a property field to apply the edit.'
+],'The little question mark beside Drawing details or Properties opens relevant help. Icons also show tooltips on hover.','orientation','layout menus ribbon panel toolbar status properties context'),
+topic('new','Projects','Create, load and recover a project','A Linecraft project contains one PFD and one P&ID. New starts a replacement project in the current session.',[
+'First click Save to download the current project if it matters.',
+'Click New, enter a project name, and choose Create blank PFD and P&ID.',
+'Choose Load the separator example to return to the included training drawing. This also replaces both current sheets.',
+'Choose Restore last local draft to read the one draft stored by this browser if available.',
+'Use Open for files previously saved by Linecraft. A confirmation is shown before replacing the project.'
+],'During a tutorial, New and Open operate on the practice project. Restore last local draft is unavailable there, which keeps the working draft separate.','projects','blank example load restore local storage'),
+topic('details','Projects','Drawing details and title block','Click empty paper with Select active, click the project name, or press Esc to deselect an object.',[
+'Set Project and Prepared by (shared between both sheets). This is your engineering author field.',
+'Set Drawing title, Drawing number and Revision for the active sheet. Choose a project numbering convention.',
+'Units provides Metric (kg/h, °C, bar absolute, kW) or US (lb/h, °F, psia, Btu/h). It changes labels on both sheets. It does not convert entered values.',
+'Hide/show sheet table controls the compact table. It appears only when there are 1–7 process connections. Use Data for all records.',
+'Hide/show software contact controls the credit on the active drawing and its print/exported legend.'
+],'Use the actual revision and approved units for your job. Changing the unit selector without converting and checking the data can make values misleading.','projects','project metadata prepared by title revision units metric us table branding footer'),
+topic('library','Symbols and drawing','Search and place a symbol','The library contains 136 starter entries including Text, grouped by engineering use. The full library is available in both workspaces; P&ID brings valves and instruments to the top.',[
+'Open a category by clicking its heading, use the category dropdown, or search for a name or tag prefix (pump, P, control valve, FT, etc.). Clear the search and select All categories to browse everything.',
+'Click a symbol tile and click the sheet to place it. Or drag the tile onto the sheet and drop it there. Use a blank area for normal placement.',
+'The right panel opens for the new object, with a starter tag generated from its prefix. Review and edit the tag and description.',
+'Press Esc to cancel placement. If you click or drop a fitting or valve directly on a line, it can split the connection; see Valve insertion.'
+],'The library is a starter set of graphical approximations. Check the client legend and approved symbol requirements. Symbols do not carry automatically calculated specifications.','first-pfd','search filter drag drop symbol palette tag count equipment'),
+topic('categories','Symbols and drawing','What is in the symbol library?','Choose Legend → Show entire library to see the graphical form, name and prefix of every available symbol, including custom entries. Use this grouping to find what you need.',[
+'Equipment: pump, heat exchanger, vertical vessel, drum, tray column, storage tank, compressor, fired heater, agitated reactor and filter.',
+'Flow & references: feed, product, joint, off-page link, tie-in, battery limit, mixer, splitter and energy marker.',
+'Valves & protection: gate, globe, ball, plug, butterfly, needle, control, motorised, solenoid, shutdown, diaphragm, hand, check, three-way, relief and rupture disc.',
+'Piping & fittings: flanges, concentric and eccentric reducers, Y strainer, vent, drain, expansion joint, orifice, nozzle, steam trap, sight glass, sample point and spec break.',
+'Instruments: flow, pressure, temperature, level and analysis presets; differential pressure, high-high and low-low switches, relays and other indicators.',
+'Heat transfer: cooler, heater, condenser, reboiler, plate exchanger, air cooler and double pipe. Rotating machinery: positive-displacement and reciprocating pumps, blower, fan, motor, vacuum pump, turbine and ejector.',
+'Storage & separation: sphere, floating roof and open tanks, packed tower, fixed-bed reactor, knockout drum, cyclone, scrubber, three-phase separator and flare.',
+'Logic & control: AND, OR, NOT, SIS, PLC, DCS, ESD, I/P converter, interlock, plus Text note.'
+],'Search by common name or abbreviation. Use the Custom symbol tool if a reviewed project symbol is missing. Some search terms may match multiple entries.','custom','all symbols legends catalogue abbreviations library list fittings equipment instruments'),
+topic('navigate','Symbols and drawing','Zoom, pan, grid and snap','Move around a drawing without changing its geometry.',[
+'Scroll the mouse wheel over the canvas to zoom near the cursor. Use the lower-right minus and plus buttons to zoom around the center.',
+'Click Fit sheet (four corners icon) or press F to show the entire paper.',
+'Select Pan (four arrows) and drag, hold Space while dragging the canvas, or drag with the middle mouse button. Return to Select (V).',
+'Grid toggles visible dots. Snap toggles rounding movement and placement to a 10-unit grid. They are independent controls.',
+'Watch the lower-right coordinates for the pointer location in drawing units.'
+],'Zoom and pan change the view only. Snap affects geometry placement, while Grid is a visual aid. The diagram is a schematic, not a measured plant layout.','orientation','mouse wheel fit zoom coordinates scale grid snap pan'),
+topic('select','Symbols and drawing','Select, move and position objects','Select is the default drawing tool. Click a symbol or a connection to show its editable properties.',[
+'Drag the symbol body to move it; its connected lines reroute. Dragging its text label moves only the label.',
+'Use right-panel X and Y to set a position in sheet units. The sheet origin is at the top left; X increases rightward, Y downward.',
+'Use Scale for symbol size (0.05–20), and Angle for 0°, 90°, 180° or 270°.',
+'Press arrow keys with a symbol selected to move one unit; hold Shift for ten units. These are sheet units, not physical distances.',
+'Click blank paper or press Esc to deselect. Select an item via Data → Find if it is too small to click.'
+],'Avoid placing objects outside the paper or over the sheet table. Zoom before selecting small fittings or labels.','editing','position geometry drag resize move x y nudge'),
+topic('labels','Symbols and drawing','Tags, labels, descriptions and text notes','Tags are displayed identifiers. They can be edited independently from shape geometry.',[
+'Select a symbol. Edit Tag / reference and optionally Description. Write one tag per unique object, following your project scheme.',
+'To add free annotation, click Text in the toolbar and click blank paper. Edit the Text field; typing into it changes the note.',
+'Drag an equipment label, or adjust Label ΔX and Label ΔY in Properties. For a line, drag the line to shift its label rather than route geometry.',
+'Hide label removes the tag/description from the plot without deleting the object or its record. Show label restores it. A plain text note remains visible as text.',
+'Notes / document reference stores extra context in the object and relevant register. It is not drawn as a separate note automatically.'
+],'Starter tag prefixes and numbers are editable. Check duplicate tags. Avoid using project-sensitive information in practice or public files.','editing','tag reference name notes annotation hide show label dx dy'),
+topic('edit','Symbols and drawing','Rotate, duplicate, delete, undo and redo','Use these controls to edit existing equipment, annotations and their geometry. Line objects are edited using line-specific tools.',[
+'Select a symbol and click Rotate (R). Each click turns it by 90°; its label stays horizontal. The angle property also sets orientation.',
+'Select a symbol and click Duplicate (Ctrl+D). A new object with a starter tag appears with a small offset. Its connections are not copied.',
+'Select a symbol or line and click Delete, or press Delete. Removing a connected symbol asks for confirmation and removes attached lines.',
+'Use Undo (Ctrl+Z) to reverse recent edits. Redo (Ctrl+Y or Ctrl+Shift+Z) reapplies. A new edit clears redo history.',
+'Select a connection to edit or remove it; rotation and duplication apply to symbols, not lines.'
+],'Undo retains recent in-session edits, up to 55 snapshots. It does not replace saving named revision files.','editing','history restore Ctrl keyboard rotate duplicate delete remove'),
+topic('connect','Connections','Connect two symbols','Use connected lines rather than free text or shapes for process and instrumentation relationships.',[
+'Place the source and destination symbols first. Choose Process in the connection-type dropdown and click Connect (C), or choose another line type.',
+'Green connection ports appear on the four sides of symbols. Click a port, or click the symbol body for automatic port selection.',
+'Click the destination port or body. The orthogonal route and arrow are generated, the new line is selected and its properties appear.',
+'Each completed connection returns to Select. Press C again to draw another. Esc cancels an unfinished route.',
+'You can start or end on blank paper to create a junction. If you cancel after a new starting junction is created, check and remove or undo an unused junction.'
+],'A graphical line crossing is not a junction. Connect objects explicitly, and use Check to find open junctions or unconnected symbols.','first-pfd','process flow arrow line ports start end destination'),
+topic('styles','Connections','Choose a connection type','The dropdown and a selected line’s Line type property offer ten visual styles. Use the approved project convention.',[
+'Process: principal material/piping connection; its records appear in the compact table and PFD mass-flow review. Utility: ancillary service. Secondary: additional process relation not counted in that review.',
+'Impulse: instrument measurement connection. Electrical: dashed signal. Pneumatic: dash/dot signal. Hydraulic: longer dash signal.',
+'Data link: short dotted signal. Capillary: compound dash signal. Boundary: reference/demarcation connection.',
+'Choose the style before connecting, or change an existing line using its Line type property.',
+'Open Legend to see the actual line samples, including colours and dash patterns. DXF export flattens their visible geometry and does not preserve all styles.'
+],'These drawing patterns do not automatically establish engineering functions, signal media or physical piping specifications.','instruments','process utility secondary impulse electrical pneumatic hydraulic data capillary boundary dashed signal'),
+topic('route','Connections','Reroute or reconnect a line','The routing engine uses rectangular paths and stored endpoints. It does not automatically avoid every object or find physical pipe routes.',[
+'Click the line or use Data → Find. Start port and End port control the anchor: Auto, L (left), R (right), T (top) or B (bottom).',
+'Route offset shifts the intermediate bend of applicable routes; positive and negative values move the bend in opposite directions. There is no full CAD waypoint editor.',
+'Reverse direction to swap source/destination and their ports. This affects flow direction and the mass review; treat it as a process-data edit.',
+'Reconnect endpoints opens From and To selectors. Choose two different symbols, then Apply connection. Ports return to Auto.',
+'Move an attached symbol to see the connection follow it. Move the line label with Label ΔX/ΔY or by dragging it.'
+],'Review crossings and label overlaps manually. Confirm endpoint tags and port sides after edits; the graphical route is not a piping length.','routing','reconnect direction reverse bend route port auto L R T B'),
+topic('branches','Connections','Make junctions, branches and off-page references','A branch has an explicit junction symbol so the diagram knows which connections meet there.',[
+'Search Junction, click its tile, and click directly on an existing line. The software splits that connection into two segments attached to the junction.',
+'Place the new destination symbol in an empty area. Use Connect from the junction to the new symbol, selecting the correct style.',
+'To represent a continuation outside the sheet, place an Off-page link. Connect it and fill Target sheet / tag, for example 200-PID-001 / IN-102.',
+'A Feed inlet or Product outlet represents an external flow terminal; connect it to process equipment. Tie-in points and battery limits are reference symbols.',
+'Use Data and Check to verify the two split segments, branches and off-page references.'
+],'Off-page references are textual. Linecraft currently does not automatically match or navigate to a second P&ID page, and pipe crossings alone do not establish connectivity.','piping','tee node junction branch split connector off-page tie-in battery limits'),
+topic('pfd','PFD','Draw a PFD from scratch','For a simple training drawing, arrange a feed, pump, heat exchanger and product outlet across the upper-middle of the blank PFD paper.',[
+'Create a blank project, open PFD and fill in Drawing details.',
+'Place Feed inlet, Centrifugal pump, Heat exchanger and Product outlet roughly left to right. Leave clear space between them and above the table area.',
+'Connect the four symbols in process order. Look at the arrowheads and the automatically generated S-tags.',
+'Give the equipment meaningful project tags and descriptions. Select lines to enter service and stream conditions.',
+'Open Data → Streams to review and Check for basic data gaps. Save the .lcp file.'
+],'For actual projects, begin with the approved process basis, flowsheet arrangement and stream data. A PFD diagram made here does not simulate the process.','first-pfd','example make pfd start diagram step by step pump exchanger'),
+topic('streams','PFD','Stream conditions and equipment duty','PFD process lines can store mass flow, temperature, pressure, phase, service and composition/basis. Equipment may have a duty field.',[
+'Select a PFD line and enter Mass flow, Temp and P using the displayed project units. For training, enter illustrative values only.',
+'Enter Service, Phase and Composition / basis as needed. These are free-text records; no component fraction validation is performed.',
+'Select non-instrument symbols in PFD to enter Duty in the project units and Notes / document reference.',
+'Click Data → Streams to see every connection and edit values in the table. From and To show connected tags. Leave an input cell to apply its change.',
+'Click blank paper and show the compact table if there are 1–7 process lines.'
+],'Temperature, pressure, duty and flow are manually entered values. Always reconcile actual design values with approved calculations.','streams','heat mass balance stream table pressure temperature phase composition duty service'),
+topic('balance','PFD','Mass flow review','Mass flow review compares entered mass-flow totals in and out of each two-sided symbol on the active PFD.',[
+'Open PFD, deselect the drawing object and click Mass flow review in Drawing details.',
+'In shows the sum of incoming Process streams. Out shows the sum of outgoing Process streams. In − out is their difference; positive means the entered inlet total is larger.',
+'Incomplete means at least one necessary mass-flow value is missing, nonnumeric or negative. Only objects with both incoming and outgoing process lines appear.',
+'Click a tag in the review table to locate that object on the sheet. Review the connected stream values in Data.',
+'In the demo, change S-105 from 9000 to 8900 kg/h to observe a 100 kg/h positive difference at V-101; restore 9000 and the demo difference becomes zero.'
+],'This is a simple arithmetic steady-state check. It excludes non-Process lines, does not calculate rates, energy, inventory, components, thermodynamics or process safety.','streams','mass flow review check balance in out difference incomplete'),
+topic('copy','PFD','Copy PFD into P&ID','Copy PFD creates an independent P&ID draft using the existing PFD symbols and connections.',[
+'Save your existing project first because Copy PFD replaces the entire P&ID.',
+'Complete the main PFD equipment and connections, then click Copy PFD in the sheet tab bar.',
+'Confirm the replacement. The active tab changes to P&ID, where the equipment tags are copied and connection tags become L-numbers; the PFD stream tags are stored in Parent line / loop.',
+'Add piping components, instruments, signals, line classes and other details on the new P&ID.',
+'Use Undo if the replacement was unintended. Edits on either sheet do not synchronize automatically.'
+],'This is a starting copy, not an automatic P&ID generator or one-to-one stream-to-pipeline mapping. Confirm actual process-to-piping relationships with the engineer.','copy-pfd','convert transfer seed copy independent sheet'),
+topic('pid','P&ID','Draw a piping & instrumentation diagram','Open the P&ID tab. The library prioritizes valves, instruments and fittings, while keeping every equipment group available.',[
+'Create or open the P&ID, fill the drawing number, revision and other project details.',
+'Place equipment and P&ID feed/product or off-page connection symbols, then connect principal lines.',
+'Insert reviewed isolation, check or control valve symbols and fittings. Add junctions, taps and branches as required by the design.',
+'Enter line number, service, bore and piping class; include insulation/tracing, parent references and notes as appropriate.',
+'Place instrument symbols, assign tags and locations and choose the intended signal connection type. Review Data, Legend and Check.'
+],'Use approved engineering documents to determine actual piping, instrumentation, control, relief and isolation requirements. The example is for software practice only.','piping','p&id process design piping instrumentation workflow'),
+topic('valves','P&ID','Insert valves and fittings','An inline symbol can split one drawn connection into two connected records.',[
+'Zoom in on a straight section of line with sufficient space. Choose a valve or fitting tile.',
+'Click precisely on the existing pipe or drop the symbol onto it. The notice reports Line split. Two line records connect to the inserted object.',
+'The upstream record keeps its original tag; the new segment receives a new tag and copies existing data. Inspect both and correct the inherited fields where needed.',
+'Select the valve and edit its tag, Description, Normal / fail position, Valve class and Notes. Rotate it if needed.',
+'If placed beside the pipe accidentally, Undo or move/remove it and try again. Check that both line ends connect to the valve.'
+],'Valve graphics, fail positions, line classes and sizes are manual data. They do not imply a safe or correctly rated valve, and class information is not validated.','piping','gate ball flange valve insertion control valve split pipe safety valve'),
+topic('line-data','P&ID','Piping line attributes and schedules','P&ID line properties store the information used to identify and describe a drawn segment.',[
+'Select a P&ID connection and enter its Tag / reference and Service.',
+'Enter Bore (e.g. a project-approved DN or NPS notation) and Piping class using the issued line list. These are text fields.',
+'Enter Insulation / tracing, Parent line / loop and Notes / document reference if appropriate.',
+'Click Data → Lines to see tag, type, endpoints, service, bore, class, insulation, parent reference and notes. Edit eligible fields directly.',
+'Use Find to zoom to a line. Export CSV from this register for spreadsheet review.'
+],'A drawn segment has its own unique tag within the sheet. A physical pipeline may span several segments. Use Parent and the approved line numbering procedure to associate them.','piping','bore class dn nps line list schedule insulation heat tracing service'),
+topic('instruments','P&ID','Instruments, tags and location','Instrument presets create a bubble with a function designator and number. For example FT is a flow transmitter and FIC is a flow indicating controller.',[
+'Search for FT, FIC, PT, PIC, LT, TT or other function/variable combination in the library. Check the exact matching symbol name.',
+'Place the instrument in empty space, edit Tag / reference (e.g. FT-201) and Description.',
+'Use Location to choose Field (circle), Panel (circle with horizontal line) or DCS (circle with square and line). These are starter graphics.',
+'Fill Loop number, Range & units and Notes from the reviewed instrument schedule.',
+'Click Data → Instruments for the instrument register and Export CSV.'
+],'Tag conventions and location graphics must match the approved project legend. The default symbol and starter prefix are editable references, not a real instrumentation selection.','instruments','ft fic pt pic tt tic lt lic instruments isa bubble loop range field panel dcs'),
+topic('signals','P&ID','Signals and logic functions','A signal connection represents a documented relationship between instruments, controller, valve or logic functions.',[
+'Use P&ID and place instrument symbols near the measured equipment and relevant final element.',
+'Choose an appropriate line type, such as Impulse for a measurement tap indication or Electrical for an illustrative signal. Click Connect, then source and destination.',
+'Set the intended flow/signal direction, adjust ports, tag the signal and add the loop reference in the available fields.',
+'The Logic & control category contains AND, OR, NOT, SIS, PLC, DCS, ESD, interlock and I/P starter blocks. Place and connect them as drawing annotations.',
+'Check the legend and instrument register. Use Data to inspect From and To references.'
+],'No control logic executes. Signal lines, control function blocks, safety instrumented systems and relief systems must be designed and validated independently.','instruments','signal line control loop SIS PLC ESD logic connection electrical pneumatic'),
+topic('custom','Data and review','Create a custom symbol','A simple vector sketch can be stored in your project library.',[
+'Click Custom symbol at the bottom of the library.',
+'Enter Name and Tag prefix. Click points on the preview grid to trace an outline. The four midpoint marks are approximate connection anchor positions.',
+'New stroke starts a separate path on the next click. Close shape returns a path to its starting point. Undo point removes the last point/command.',
+'Click Add to library. At least one segment is needed. A new Custom category appears and the symbol is ready for placement.',
+'Click the drawing to place it, edit its tag and test connection ports. Save the .lcp project to retain the custom definition.'
+],'The editor does not import an arbitrary external CAD block or change every approved symbol globally. Review custom geometry, label placement and ports with your project team.','custom','create symbol new stroke sketch grid undo close shape tag prefix'),
+topic('data','Data and review','Edit data registers and export CSV','Data lists the active sheet’s connected objects and properties, using actual project data.',[
+'Click Data in the toolbar. Choose Streams/Lines, All symbols, Instruments or Valves.',
+'Click an editable cell, type the value and leave the cell to apply it. The drawing and its record now share that value.',
+'Some columns are display-only (symbol type, line type, location, From/To). Click Find next to a row to locate the object and edit its properties instead.',
+'Use Export CSV to download the currently selected register. Open it in a spreadsheet for review.',
+'Use the appropriate sheet tab before generating another register. CSV is export-only; editing a CSV in Excel does not update Linecraft.'
+],'The compact sheet table shows at most seven process connections, while Data includes the full register of the active sheet. Keep a native .lcp project as the authoritative editable copy.','review','data manager dashboard schedule csv spreadsheet equipment valves instruments'),
+topic('legend','Data and review','Browse and print the legend','The legend lists starter line styles and symbol graphics, including custom symbols.',[
+'Click Legend in the main toolbar to browse the entire library. Use Only used on this sheet to filter to symbols and line styles already placed.',
+'Switch back to Show entire library to view unused entries and categories.',
+'Check names, tag prefixes and line patterns against the reviewed project convention.',
+'Click Print / PDF to open the browser print dialog for the current legend selection. Export → Drawing legend leads directly to the used-symbol legend.',
+'Choose Save as PDF or a printer and verify pages, orientation and scaling.'
+],'A legend explains graphical conventions. It is not a certificate of compliance with a standard or client specification.','custom','legend symbol book all used print pdf'),
+topic('check','Data and review','Check drawing quality','Check reports common missing or inconsistent drafting data and highlights the relevant object.',[
+'Click Check in the toolbar. The badge shows the current number of reported issues, or a checkmark if none.',
+'Review empty tags, duplicate tags (case-insensitive, within the active sheet), unconnected symbols, open junctions and items outside the drawing area. Off-page links require a target reference.',
+'For Process connections, PFD checks whether flow, temperature and pressure are numeric and present; P&ID checks bore and class are filled.',
+'Select an issue row to Find the object, then fix the field or topology and rerun Check. Use Data to review all tags.',
+'Use mass-flow review separately for the PFD totals and manual engineer checks for data validity.'
+],'A zero-issue drawing only passes the implemented drafting checks. It does not confirm engineering safety, piping sizing, valve selection, instrumentation design or standards compliance.','review','check validation quality issue missing duplicate unconnected error out of bounds'),
+topic('save','Files and output','Save, reopen and protect your work','The .lcp project format stores both drawing sheets, project properties, symbols, connections and custom definitions.',[
+'Click Save or Ctrl+S. The downloaded filename is based on the active sheet’s drawing number and revision, but contains both sheets.',
+'Check your Downloads folder and keep a separate file for each revision. The software does not overwrite an existing saved file automatically.',
+'To reopen, click Open (Ctrl+O), choose the .lcp file and confirm the replacement. Both sheets return in editable form.',
+'One local draft may be recovered in the same browser/origin. This is convenience storage; it can be cleared or unavailable. Files opened from different locations or GitHub may use separate browser storage.',
+'In a tutorial, downloads are prefixed Practice_ and do not change the real drawing. Leave the tutorial before saving your actual project.'
+],'Save before New, Copy PFD, importing files or closing the browser. Keep backups and share engineering files only as authorized.','files','lcp save as open downloads edit previous native project recovery autosave backup'),
+topic('export','Files and output','Print and export your drawings','Use Export for different output formats. Only a native project or an SVG exported by Linecraft with embedded metadata can restore the complete editable model.',[
+'Print / Save as PDF: opens the browser print dialog for the active drawing, with clean lines, title block and optional credit. Choose landscape, fit to paper, and disable browser-added headers/footers as needed.',
+'SVG: downloads the active-sheet vector picture with both sheets and project properties embedded in metadata. Opening it in Linecraft reads that metadata.',
+'DXF: exports the active sheet’s flattened 2D lines and text. Curved graphics are approximated; metadata, connections and all visual styles are not retained.',
+'CSV: choose a data register, then Export CSV for spreadsheet review. Drawing legend: choose used/all symbols and Print / PDF.',
+'Use Ctrl+P from the workspace to print the current sheet. Save .lcp first to keep the editable native drawing.'
+],'SVG can contain data from both sheets, even when only one is visible. Check confidentiality before sharing. PDF, DXF and CSV are output/review formats with the stated limitations.','files','pdf print svg dxf csv export plot'),
+topic('import','Files and output','Import an existing PFD or P&ID','Choose the native project when possible. Older external CAD files can be rebuilt or imported as limited geometry.',[
+'Native .lcp / supported .json: click Open and confirm to replace both sheets. Verify tags, connections and custom definitions.',
+'Linecraft-exported SVG: choose Open. The complete project is restored from embedded metadata. Editing the external SVG picture does not change that metadata.',
+'ASCII DXF: choose a target sheet first and Open a DXF. Supported geometry is LINE, TEXT, straight LWPOLYLINE, CIRCLE and ARC. Curves are sampled and fitted to the drawing area.',
+'The confirmation lists unsupported entity types. Import replaces only the active sheet with individual geometry objects. Recheck scale and appearance and rebuild intelligent tags/links if needed.',
+'External DWG, DGN, scanned PDF, vendor database, CSV and ordinary SVG do not have direct import support. Use an authorized conversion or rebuild process and always compare against the controlled original.'
+],'DXF import does not infer intelligent equipment, line continuity, loops, units, blocks, bulges, layers or specifications. Review all geometry and data before adoption.','conversion','legacy edit existing drawing import native json svg dxf ascii dwg dgn pdf scan'),
+topic('raw','Files and output','Edit imported DXF geometry','Imported supported shapes are editable simple drawing objects. They are separate from Linecraft’s engineering symbols and connected lines.',[
+'Choose Open → a supported ASCII DXF on the intended sheet and accept the scale-to-fit import.',
+'Click an imported shape to select it. Move, scale, rotate, duplicate or delete it just as a graphical symbol.',
+'The Edit polyline points button opens a local SVG path text prompt. M starts a path and L draws a segment; use valid numeric path commands. Beginners can leave this unchanged and move the object via Properties.',
+'Imported TEXT becomes a note. Edit its Text and Scale properties.',
+'Use intelligent library symbols and Connect to reconstruct the engineering relationships; preserve and compare the source file.'
+],'You can edit graphical outlines, but original CAD class attributes, layers and physical scale are not retained.','conversion','raw geometry polyline points text line arc circle dxf'),
+topic('shortcuts','Support','Keyboard shortcuts','Shortcuts apply while the drawing workspace is active. Leave text fields and close dialogs when necessary.',[
+'V = Select; C = Connect; R = Rotate selected symbol; F = Fit sheet; Esc = cancel/deselect; Delete = remove selection.',
+'Arrow keys = move selected symbol one sheet unit; Shift + arrows = ten units.',
+'Space + drag = pan; mouse wheel = zoom; middle-button drag = pan.',
+'Ctrl+S = Save; Ctrl+O = Open; Ctrl+P = Print current sheet.',
+'Ctrl+Z = Undo; Ctrl+Y or Ctrl+Shift+Z = Redo; Ctrl+D = Duplicate selected symbol.',
+'F1 = Help; F2 = Tutorials. The top bar provides the same actions if a browser or OS uses these keys.'
+],'The on-screen instructions are available while placing, connecting or panning. Browser shortcuts may take precedence on some systems.','orientation','hotkey keys keyboard shortcut commands'),
+topic('trouble','Support','Troubleshooting and FAQs','If a command seems to do nothing, check which tool is active and which drawing object is selected.',[
+'Cannot see whole drawing? Click Fit or press F. For small objects use mouse-wheel zoom. If the sheet is crowded, hide the compact table or pan/zoom.',
+'Cannot place/connect? Clear the search filter, choose a tile/line type again, click sheet rather than the toolbar, or press Esc and restart the command.',
+'No visible ports? Select Connect. For a branch, place a junction on the existing line first. A crossing is not connected automatically.',
+'Cannot find a download? Check browser Downloads, download permissions and the active drawing number/revision used in the filename.',
+'No local recovery? Open a saved .lcp backup. Browser profile, location and storage settings affect recovery. Practice never writes a real-project draft.',
+'DXF did not import the full drawing? Verify it is ASCII DXF and review unsupported shapes. Recreate missing content from the approved source.',
+'If the page is too small, maximize the browser on a desktop or laptop. The editor assumes a wide screen and mouse or trackpad.'
+],'Save your work before a refresh. If the current exercise is confusing, use its Help topic, Skip, or Restart lesson.','orientation','faq not working problem troubleshoot missing menu blank display'),
+topic('deploy','Support','Install, host and use offline','The Windows installer and portable HTML use the same application. The complete package also includes a GitHub Pages-ready index.html.',[
+'Extract the ZIP package. Open Linecraft.html in a current version of Microsoft Edge or Chrome to use the portable version.',
+'Windows x64: run Linecraft_Setup_x64.exe if permitted. It installs under your user’s Local AppData and creates a desktop shortcut. It opens in your default browser.',
+'The Windows installer is unsigned and cross-built. If your organisation blocks it, use the portable version where authorised.',
+'For static hosting, upload the supplied index.html to your own GitHub Pages repository. No server code is required.',
+'Work is local to the browser unless you explicitly export/share it. GitHub publishing makes the code and product contact public. No shared online drawing storage or simultaneous editing is provided.'
+],'Do not upload confidential engineering drawings to a public repository. Product contact: Manish V. Shah, Vadodara, India, WhatsApp +91 94299 26447.','files','windows installation exe github pages online offline privacy'),
+topic('limits','Support','Standards, safety and software scope','Linecraft is an evaluation drafting and review tool. Its original symbol set and checks must be qualified against client engineering requirements.',[
+'Review the licensed and applicable standards, current project legend, numbering and deliverable requirements. See the accompanying Process CAD Study for Indian and international market context and linked references.',
+'Use manual review to reconcile tags, line data, stream conditions, instrument index and source documents.',
+'Maintain approved baseline revisions and engineering change procedures outside this prototype. A revision label is not an approval workflow.',
+'No thermodynamic simulation, component or energy balance solver, automatic pipe/relief sizing, engineering compliance, live control execution, native DWG interoperability, 3D integration or multi-user database is provided.',
+'Tutorial values and diagrams are illustrative. Never use them as operating conditions or construction instructions.'
+],'Obtain qualified engineering review before issuing a PFD or P&ID for use in a refinery or petrochemical facility.','review','standards isa iso pip dexpi compliance engineering safety limitations prototype')
+];
+const L=(id,title,desc,preset,sheet,topic,steps)=>({id,title,desc,preset,sheet,topic,steps});
+const T=(title,task,tip,check=null,focus='')=>({title,task,tip,check,focus});
+const seen=k=>!!practice?.events.has(k), byTag=(tag,m=mode)=>[...doc[m].nodes,...doc[m].edges].find(o=>o.tag===tag), hasK=(k,m=mode)=>doc[m].nodes.find(o=>o.k===k), pairOf=(a,b,type='Process',m=mode)=>doc[m].edges.find(e=>e.type===type&&doc[m].nodes.some(n=>n.id===e.from&&n.k===a)&&doc[m].nodes.some(n=>n.id===e.to&&n.k===b)), value=(o,k,v)=>String(o?.[k]??'')===String(v), countK=(k,m=mode)=>doc[m].nodes.filter(n=>n.k===k).length;
+const lessons=[
+L('orientation','Get comfortable with Linecraft','Learn the two sheets, the library, view controls and selection.','demo','PFD','interface',[
+T('Meet the editor','The PFD sample is open. Find the Symbol library on the left, drawing canvas in the center and Drawing details on the right.','The tabs above the drawing switch sheets; they share one project file.',null,'#center .tabs'),
+T('Switch to P&ID','Click the P&ID tab. Look for the valves, instrument bubbles and dashed signal lines.','The library order changes to prioritize P&ID symbols.',()=>mode==='PID','#pid'),
+T('Return to PFD','Click PFD and compare the simplified process flow with the detailed piping view.','The two drawings have separate content, even though they share project details.',()=>mode==='PFD','#pfd'),
+T('Zoom and fit','Roll the mouse wheel over the drawing, then click Fit sheet or press F.','Fit sheet is the four-corner icon beside the zoom controls.',()=>seen('zoom')&&seen('fit'),'.tools'),
+T('Pan around','Click the Pan icon (four arrows), drag the drawing, then click Select.','Space + drag is a shortcut when the canvas has focus.',()=>seen('pan')&&tool==='select','[data-tool=pan]'),
+T('Grid and snap','Turn Grid and Snap off using the bottom toolbar.','Grid controls the visible dots. Snap controls the 10-unit placement grid. Turn them back on when finished.',()=>!gridOn&&!snapOn,'#grid'),
+T('Search and select','Search for Pump in the symbol search field. Then click the existing P-101 pump body on the PFD drawing.','The Properties pane should show P-101. The search changes the palette, not the sheet.',()=>mode==='PFD'&&get(sel)?.tag==='P-101'&&$('search').value.toLowerCase().includes('pump'),'#search')
+]),
+L('first-pfd','Build your first PFD','Start with a blank practice sheet and build a four-symbol process flow.','blank','PFD','pfd',[
+T('Name your drawing','With no selection, type Training PFD into Drawing title and T-PFD-001 into Drawing number. Click outside the field.','Project and Prepared by are shared, while drawing title and number are sheet-specific.',()=>doc.PFD.name==='Training PFD'&&doc.PFD.no==='T-PFD-001','#right'),
+T('Add a feed','Search Feed inlet. Click the tile and place the symbol near the left side, above the stream table area.','Use blank paper. The tag is generated automatically.',()=>!!hasK('in','PFD'),'#search'),
+T('Add equipment','Place one Centrifugal pump and one Heat exchanger to the right of the feed, leaving space between them.','Click tiles and then the sheet, or drag them onto the paper.',()=>!!hasK('pump','PFD')&&!!hasK('hx','PFD'),'#cats'),
+T('Add a product outlet','Search Product outlet and place it to the right of the exchanger. Clear the search when finished.','Keep all four symbols along the upper-middle horizontal part of the sheet; the table appears below.',()=>!!hasK('out','PFD'),'#search'),
+T('Connect the equipment','Set connection type to Process. Click Connect and click Feed → Pump; repeat for Pump → Exchanger and Exchanger → Product.','Each finished connection returns to Select. Press C before the next one. Click green ports for precise anchors.',()=>!!pairOf('in','pump','Process','PFD')&&!!pairOf('pump','hx','Process','PFD')&&!!pairOf('hx','out','Process','PFD'),'[data-tool=line]'),
+T('Edit a tag','Select the pump body and edit Tag / reference to P-201 and Description to Training pump.','Apply the edit by leaving the field. The tag on the drawing should change.',()=>value(hasK('pump','PFD'),'tag','P-201')&&value(hasK('pump','PFD'),'name','Training pump'),'#right'),
+T('Enter stream data','Click Data → Streams. Enter 1000 for flow, 30 for temperature and 2 for pressure on each Process connection. Close the table.','These invented values teach the data fields only. The compact table should update. If you cannot see all columns, scroll horizontally.',()=>doc.PFD.edges.filter(e=>e.type==='Process').length>=3&&doc.PFD.edges.filter(e=>e.type==='Process').every(e=>+e.flow===1000&&+e.temp===30&&+e.pressure===2),'button[data-learn=data]'),
+T('Review your first PFD','Click Check and review the issue list. Correct any missing stream data or out-of-bounds/unconnected symbols.','Close the check dialog when done. A clean result only means the drafting checks found no gaps, and does not verify engineering design.',()=>seen('check')&&mode==='PFD'&&problems().length===0,'button[data-learn=check]')
+]),
+L('streams','Enter stream data and review mass flow','Use the separator sample to understand editable streams and a simple arithmetic balance.','demo','PFD','streams',[
+T('Inspect a stream','Click Data → Streams. Find S-105, the outlet from V-101, and review its flow, temperature, pressure and phase.','Find locates the selected row on the drawing. Close Data before continuing. The demo values are illustrative.',()=>seen('register:lines'),'button[data-learn=data]'),
+T('Change an outlet flow','In Data, change S-105 Mass flow from 9000 to 8900 and leave the cell. Close the register.','The table and line properties both reflect the value.',()=>+byTag('S-105','PFD')?.flow===8900,'button[data-learn=data]'),
+T('Read the difference','Click blank PFD paper and open Mass flow review. Find V-101: the entered difference In − out is 100 kg/h.','The check only includes Process lines. Close the dialog after reviewing.',()=>+byTag('S-105','PFD')?.flow===8900&&seen('massReview'),'#right'),
+T('Restore the example','Change S-105 back to 9000 kg/h using Data or line Properties. Open mass-flow review again to confirm the entered totals match.','The review does not calculate actual stream properties.',()=>+byTag('S-105','PFD')?.flow===9000,'button[data-learn=data]'),
+T('Add equipment context','Select E-101 and enter an illustrative Duty of 250 and the note Training data only.','Duty and notes are editable records; no heat duty is calculated.',()=>value(byTag('E-101','PFD'),'duty',250)&&value(byTag('E-101','PFD'),'notes','Training data only'),'#right')
+]),
+L('copy-pfd','Create a P&ID starting copy','Learn how Copy PFD transfers a schematic and why the two sheets remain independent.','demo','PFD','copy',[
+T('Inspect the source','Review the PFD with S-101 to S-105. Note that the P&ID already contains a separate detailed example.','Copy PFD replaces that P&ID. Here only the practice sheet is affected.',null,'#pfd'),
+T('Copy to P&ID','Click Copy PFD and confirm.','The P&ID tab becomes active with the newly copied symbols and L-tags.',()=>mode==='PID'&&doc.PID.nodes.length===doc.PFD.nodes.length&&doc.PID.edges.some(e=>e.parent==='S-101'),'[data-learn=copy]'),
+T('Review the copied line','Choose Data → Lines; inspect the Parent column. Enter DN50 as the illustrative Bore and TRAIN as Class on L-101.','The same source stream can be represented by several physical line segments after detailed design. Actual sizes/classes need engineering approval.',()=>value(byTag('L-101','PID'),'bore','DN50')&&value(byTag('L-101','PID'),'spec','TRAIN'),'button[data-learn=data]'),
+T('Confirm independence','Select copied P-101 in P&ID and change its tag to P-301. Switch to PFD.','The original PFD still contains P-101. The sheet copy does not establish live synchronization.',()=>mode==='PFD'&&!!byTag('P-301','PID')&&!!byTag('P-101','PFD'),'#pfd')
+]),
+L('piping','Build and edit P&ID piping','Practice inserting valves, entering attributes and making a branch with an off-page reference.','demo','PID','valves',[
+T('Trace the main piping','Open Data → Lines. Locate L-103 (between P-101 and NRV-101) using Find. Click Fit after inspecting.','The example line numbers and DEMO piping class are training placeholders.',()=>seen('register:lines'),'button[data-learn=data]'),
+T('Insert a valve','Search Gate valve and click its tile. Click precisely on a straight portion of L-103 between the pump and check valve.','Zoom if needed. The Line split notice and an extra connected gate should appear.',()=>doc.PID.nodes.filter(n=>n.k==='gate').some(n=>n.tag!=='HV-101'&&doc.PID.edges.filter(e=>e.type==='Process'&&(e.from===n.id||e.to===n.id)).length>=2),'#search'),
+T('Edit valve data','Select your new gate valve. Set Normal / fail position to Training only and Valve class to DEMO.','Use text placeholders in practice. Actual valve requirements must come from the approved design.',()=>doc.PID.nodes.some(n=>n.k==='gate'&&n.tag!=='HV-101'&&n.fail==='Training only'&&n.spec==='DEMO'),'#right'),
+T('Place a junction','Fit the sheet. Search Junction. Place it on the line L-106 to the right of FV-101 (avoid clicking the label).','A true branch starts on the line geometry. Verify the junction splits the pipe into two connected segments.',()=>doc.PID.nodes.some(n=>n.k==='joint'&&doc.PID.edges.filter(e=>e.type==='Process'&&(e.from===n.id||e.to===n.id)).length>=2),'#search'),
+T('Add a sheet reference','Search Off-page link, place the symbol in an empty area above the branch, and set Target sheet / tag to T-PID-002 / IN.','This is a textual reference. The app does not open a matching third sheet.',()=>!!doc.PID.nodes.find(n=>n.k==='link'&&n.ref==='T-PID-002 / IN'),'#search'),
+T('Connect the branch','Choose Process, click Connect and click the junction, then the off-page link.','Check that the line connects the new objects. Fill approved bore/class before issuing any real drawing.',()=>!!pairOf('joint','link','Process','PID'),'[data-tool=line]'),
+T('Review the line register','Open Data → Lines, edit Bore to DN25 and Class to TRAIN for the new branch.','The branch is the row from the junction tag to the OP tag. Values are for training only.',()=>value(pairOf('joint','link','Process','PID'),'bore','DN25')&&value(pairOf('joint','link','Process','PID'),'spec','TRAIN'),'button[data-learn=data]')
+]),
+L('instruments','Add instruments and signal connections','Place an instrument pair, edit location and loop fields, and draw a signal.','demo','PID','instruments',[
+T('Find an instrument','Search Pressure transmitter or PT in the library and choose the Pressure transmitter tile. Place it in a free area above the left half of the pipe.','Use the P&ID sheet. The starter tag is PT-101; verify the symbol name before placing it.',()=>!!hasK('PT','PID'),'#search'),
+T('Enter instrument properties','Select the PT. Set Tag / reference to PT-201, Loop number to 201 and Range & units to Training only. Choose Field location.','The field symbol is a circle. The entered range is a text placeholder.',()=>value(hasK('PT','PID'),'tag','PT-201')&&value(hasK('PT','PID'),'loop','201')&&value(hasK('PT','PID'),'range','Training only')&&value(hasK('PT','PID'),'loc','Field'),'#right'),
+T('Add a controller','Search Pressure indicating controller or PIC, place one to the right of PT-201 and set Location to DCS. Set its tag to PIC-201 and loop to 201.','The DCS starter symbol adds a square. Confirm project instrument conventions.',()=>value(hasK('PIC','PID'),'tag','PIC-201')&&value(hasK('PIC','PID'),'loc','DCS')&&value(hasK('PIC','PID'),'loop','201'),'#search'),
+T('Connect an impulse line','Set the line style to Impulse, and connect the pump P-101 to the pressure transmitter.','This is a drawing exercise for selecting ports and a line style; the connection does not specify an actual pressure tap design.',()=>!!pairOf('pump','PT','Impulse','PID'),'#styleLine'),
+T('Connect an electrical signal','Set the line style to Electrical. Connect PT-201 to PIC-201.','The displayed line is dashed and is a schematic signal relationship.',()=>!!pairOf('PT','PIC','Electrical','PID'),'#styleLine'),
+T('Browse instrument records','Click Data → Instruments and find PT-201 and PIC-201. Then look at Legend for the symbols and line patterns.','Close the Legend to continue. No control logic is executed by the drawing.',()=>seen('register:instruments')&&seen('legend'),'button[data-learn=data]')
+]),
+L('editing','Edit symbols like a CAD user','Practice moving, rotating, resizing, copying, removing, labeling and undoing changes.','demo','PFD','edit',[
+T('Move the pump','Drag the P-101 pump body a little upward. Watch its connected lines follow the object.','Avoid dragging its label. You can also edit X/Y on the right.',()=>!!byTag('P-101','PFD')&&byTag('P-101','PFD').y<340,'#stage'),
+T('Rotate and resize','Select P-101 and click Rotate once (R); set Scale to 1.2.','The angle becomes 90 degrees and the label stays horizontal.',()=>+byTag('P-101','PFD')?.angle===90&&+byTag('P-101','PFD')?.size===1.2,'#rotate'),
+T('Make a duplicate','Select P-101, click Duplicate (Ctrl+D), then edit the generated duplicate tag to P-DEL.','A copy is offset from the original. It has no copied process connections.',()=>!!byTag('P-DEL','PFD')&&byTag('P-DEL','PFD').k==='pump','#duplicate'),
+T('Delete and undo','Delete the duplicate P-DEL. Click Undo once and verify the duplicate reappears. Then click Redo to remove it again.','The Undo and Redo buttons are on the left of the toolbar.',()=>!byTag('P-DEL','PFD')&&seen('undo')&&seen('redo'),'#undo'),
+T('Add a drawing note','Click Text then click a free area of the PFD above the table. Enter Training note in the Text field.','Text notes are simple graphic annotations.',()=>doc.PFD.nodes.some(n=>n.k==='text'&&n.tag==='Training note'),'[data-tool=note]'),
+T('Reposition a label','Select E-101. Set Label ΔX to 20 and Label ΔY to 10, or drag its label to see the values change and set these exact offsets.','The equipment location is unaffected by label offsets.',()=>+byTag('E-101','PFD')?.dx===20&&+byTag('E-101','PFD')?.dy===10,'#right'),
+T('Hide a label and restore','Select E-101 and try Hide label, then Show label.','The tag stays in Data even when its visible label is hidden. Click Continue after observing both states.',null,'#right'),
+T('Try keyboard nudging','Select any equipment symbol and press an arrow key. Shift + arrow moves it by ten units.','Avoid editing an input field while using drawing shortcuts.',()=>seen('nudge'),'#stage')
+]),
+L('routing','Adjust line routes and endpoints','Learn how to manage connectivity, port choices, line direction and bends.','demo','PFD','route',[
+T('Find the separator outlet','Use Data → Streams → Find on S-104 or select the GAS outlet connection directly.','Properties should name its From and To tags.',()=>get(sel)?.tag==='S-104','button[data-learn=data]'),
+T('Set explicit ports','Set Start port to T and End port to L for S-104. Enter Route offset 35 to experiment with the bend.','An offset shifts the intermediate bend only when the route geometry supports it. Try another port pair to see the change.',()=>value(byTag('S-104','PFD'),'pa','T')&&value(byTag('S-104','PFD'),'pb','L')&&value(byTag('S-104','PFD'),'bend','35'),'#right'),
+T('Reverse direction','Select S-104 and click Reverse direction.','From becomes GAS, To becomes V-101. This changes the drawn direction and the review totals.',()=>{let e=byTag('S-104','PFD');return e?.from===byTag('GAS','PFD')?.id&&e?.to===byTag('V-101','PFD')?.id},'#right'),
+T('Reconnect endpoints','Select S-104 and click Reconnect endpoints. Choose V-101 as From and GAS as To, then Apply connection.','Ports return to Auto. You can set them explicitly again if needed.',()=>{let e=byTag('S-104','PFD');return e?.from===byTag('V-101','PFD')?.id&&e?.to===byTag('GAS','PFD')?.id&&seen('reconnect')},'#right'),
+T('Explore line styles','Select S-104. Change Line type to Utility; observe the colour, then change it back to Process.','Only Process lines take part in the PFD mass check and compact stream table.',null,'#right')
+]),
+L('custom','Create custom symbols and a legend','Learn to sketch a symbol and produce a legend from the active drawing.','demo','PFD','custom',[
+T('Sketch a symbol','Click Custom symbol. Enter Training equipment as Name and EQ as Tag prefix. Click four grid points to trace a rectangle, then Close shape and Add to library.','Try New stroke or Undo point if needed. The four midpoint ports are approximate. The new definition is saved only to the practice project.',()=>doc.custom.some(d=>d.n==='Training equipment'&&d.p==='EQ'),'[data-learn=custom]'),
+T('Place your custom symbol','Click an empty area of the PFD sheet to place your new symbol. If needed choose Custom category and the tile again.','The selected object should have a tag starting EQ and be editable.',()=>doc.PFD.nodes.some(n=>doc.custom.some(d=>d.k===n.k)),'#cats'),
+T('Look at both legend modes','Open Legend, click Only used on this sheet, then Show entire library.','The custom symbol is listed. Print / PDF produces the chosen legend. Close Legend to continue.',()=>seen('legend:used')&&seen('legend:all'),'button[data-learn=legend]')
+]),
+L('review','Use Data and drawing checks','Learn to find records, identify a duplicate tag and correct it.','demo','PID','check',[
+T('Open the instrument index','Click Data, choose Instruments and inspect FT-101 and FIC-101.','Use Find to zoom to an object, or close Data to continue. Some data fields are editable; others use Properties.',()=>seen('register:instruments'),'button[data-learn=data]'),
+T('Create a deliberate tag issue','Select FT-101 and set Tag / reference to FIC-101.','The practice drawing now has a duplicate. This exercise is deliberately invalid.',()=>doc.PID.nodes.filter(n=>n.tag==='FIC-101').length===2,'#right'),
+T('Find the duplicate','Click Check and read the Duplicate tag entry.','Clicking a row locates that record; close the dialog to continue. Review the correct tag from your source schedule.',()=>seen('check:duplicate'),'button[data-learn=check]'),
+T('Correct the tag','Open Data → Instruments. Change the row whose symbol is Flow transmitter back to FT-101 (or select the transmitter on the sheet).','Rerun Check; the demonstration should have no basic drafting issue remaining.',()=>doc.PID.nodes.some(n=>n.k==='FT'&&n.tag==='FT-101')&&mode==='PID'&&problems().length===0,'button[data-learn=data]'),
+T('Inspect the valve list','Click Data → Valves. Review the tag and Normal / fail fields for the sample entries.','Close Data after viewing. A schedule may need additional approved engineering details outside this app.',()=>seen('register:valves'),'button[data-learn=data]'),
+T('Export a practice register','Choose Data → Instruments and click Export CSV. Check the browser Downloads folder.','Close the register after requesting the export. The check verifies the export request; inspect Downloads to confirm the file.',()=>seen('download:instruments.csv'),'button[data-learn=data]')
+]),
+L('projects','Manage project information and recovery','Practice creating a project, setting sheet metadata and displaying the drawing footer.','demo','PFD','details',[
+T('Create a fresh project','Click New, enter Practice project, then Create blank PFD and P&ID.','Only the practice project is replaced. Local draft recovery is disabled in tutorials.',()=>doc.name==='Practice project'&&doc.PFD.nodes.length===0&&doc.PID.nodes.length===0,'button[data-learn=new]'),
+T('Complete title details','Click empty PFD paper. Enter Training flow diagram as Drawing title, T-PFD-002 as Drawing number, B as Revision and Learner as Prepared by.','The title and footer reflect these fields. Prepared by is shared between both sheets.',()=>doc.PFD.name==='Training flow diagram'&&doc.PFD.no==='T-PFD-002'&&doc.PFD.rev==='B'&&doc.author==='Learner','#right'),
+T('Experiment with units','Switch Units to US and confirm. Review the labels, then switch back to Metric.','This only changes labels, never converts critical process values. Do not switch units casually in real drawings.',()=>doc.units==='Metric'&&seen('units:US')&&seen('units:Metric'),'#right'),
+T('Display preferences','Click Hide sheet table and Hide software contact on sheet.','Both apply only to the active sheet. The author field remains available.',()=>doc.PFD.table===false&&doc.PFD.showContact===false,'#right'),
+T('Return to the tutorial sample','Click New → Load the separator example.','In the regular application, this action replaces both current sheets. Save your own work first.',()=>doc.PFD.nodes.length===6&&doc.PID.nodes.length===9&&seen('example'),'button[data-learn=new]')
+]),
+L('files','Save, print and export','Generate practice files without touching the real project. Learn which format preserves editability.','demo','PFD','export',[
+T('Save your project','Click Save or Ctrl+S. Look for Practice_100-PFD-001-RevA.lcp in Downloads (browser may append a number).','The file contains both sheets. Save does not silently overwrite an older download.',()=>seen('download:lcp'),'button[data-learn=save]'),
+T('Export SVG','Click Export → SVG. Check the browser Downloads folder.','The vector view contains the active sheet and embeds the whole editable project. Do not share it if either sheet includes confidential information.',()=>seen('download:svg'),'button[data-learn=export]'),
+T('Export DXF','Click Export → DXF. The browser will request a .dxf download.','Engineering records and full CAD fidelity do not survive this flattened 2D export.',()=>seen('download:dxf'),'button[data-learn=export]'),
+T('Print or save PDF','Click Export → Print / Save as PDF. Preview the drawing in landscape. Save if you want a practice PDF or cancel.','The check confirms that the print dialog was requested; it cannot verify which printer or file you chose.',()=>seen('print'),'button[data-learn=export]'),
+T('Export stream data','Click Data → Streams and Export CSV.','Close Data once you have requested the download. A spreadsheet cannot replace the native editable project.',()=>seen('download:lines.csv'),'button[data-learn=data]'),
+T('Reopen a practice file','Click Open and select your downloaded practice .lcp file from the first step. Confirm replacing the tutorial copy.','Verify both sheet tabs still open. Your real project remains protected.',()=>seen('open:native'),'button[data-learn=open]')
+]),
+L('conversion','Edit a legacy drawing','Learn what simple DXF import preserves, and what must be rebuilt.','demo','PFD','import',[
+T('Get a tiny practice DXF','Use the Download sample DXF button below. It contains a line, circle and text only.','If your browser does not permit the download, use the DXF you exported in the previous lesson or the example file in the complete ZIP.',()=>seen('download:dxf')||seen('download:sample-dxf'),'button[data-learn=open]'),
+T('Import the file','Click Open, select the practice DXF and confirm the scale-to-fit import on the PFD tab.','This intentionally replaces only the practice PFD. No connectivity or tags are inferred.',()=>mode==='PFD'&&doc.PFD.nodes.some(n=>n.k==='raw')&&seen('open:dxf'),'button[data-learn=open]'),
+T('Inspect imported geometry','Click one imported line or circle and review its Properties. Move it or adjust its Scale.','Edit polyline points is available for advanced local SVG path edits; for a beginner, leave the path unchanged.',()=>get(sel)?.k==='raw'&&seen('open:dxf'),'#stage'),
+T('Rebuild structure','Place an equipment symbol such as Centrifugal pump in blank space, then add a Product outlet and connect them with a Process line.','Use actual intelligent objects to rebuild the model from source drawings. Save when satisfied.',()=>!!pairOf('pump','out','Process','PFD'),'#cats'),
+T('Verify the other sheet','Switch to P&ID and confirm the original nine-symbol sample remains intact.','The DXF replaced only the active PFD. Always compare the converted plot and rebuild tags, specs and connections.',()=>mode==='PID'&&doc.PID.nodes.length===9,'#pid')
+])
+];
+// Learning UI, session isolation and progress tracking.
+let practice=null,learningProgress={};
+try{let v=JSON.parse(localStorage.getItem('linecraft-learning-v1')||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))learningProgress=v}catch{}
+function learnEvent(k){if(practice)practice.events.add(k)}
+function lessonIndex(id){return lessons.findIndex(l=>l.id===id)}
+function progressInfo(){
+const complete=lessons.filter(l=>learningProgress[l.id]?.all===true).length;
+return {complete,total:lessons.length,checked:lessons.reduce((n,l)=>n+(Number(learningProgress[l.id]?.checked)||0),0)}
+}
+function safeProgressRecord(l){
+let p=learningProgress[l.id];if(!p||typeof p!=='object')return null;
+return p;
+}
+function welcome(){
+let summary=progressInfo();
+popup('Welcome to Linecraft','<div class="welcome-hero"><div class="welcome-copy"><div class="kicker">Process CAD  ·  '+learnVersion+'</div><h2>Start drawing with confidence.</h2><p>Create process flow diagrams and P&amp;IDs, or learn the tools step by step.</p><div class="welcome-loaded"><strong>Workspace ready</strong><span>'+esc(doc.name)+'</span></div></div><div class="welcome-diagram" role="img" aria-label="Illustrative connected pump, exchanger and vessel process flow"><svg viewBox="0 0 260 130" aria-hidden="true"><defs><pattern id="learnDot" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".8" fill="#c3dcd8"/></pattern><marker id="welcomeArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5Z" fill="#26756c"/></marker></defs><rect x="2" y="2" width="256" height="126" rx="10" fill="url(#learnDot)" stroke="#c6e3dd"/><g stroke="#24685f" fill="none" stroke-width="2"><path marker-end="url(#welcomeArrow)" d="M13 61H42M79 61H111M148 61H179M204 61H244"/><circle cx="60" cy="61" r="18" fill="#f6fcfa"/><path d="M51 50L77 61 51 72ZM50 78L45 86H75L70 78"/><circle cx="130" cy="61" r="18" fill="#f6fcfa"/><path d="M112 61h7l6-10 10 20 6-10h7"/><rect x="180" y="25" width="25" height="73" rx="12" fill="#f6fcfa"/><path d="M180 41h25M180 82h25"/></g><g fill="#274f54" font-size="9.5" font-family="Arial" text-anchor="middle" font-weight="bold"><text x="60" y="99">P-101</text><text x="130" y="92">E-101</text><text x="193" y="112">V-101</text></g></svg></div></div><div class="welcome-actions"><button class="welcome-choice primary" id="welcomeTutorial" onclick="tutorialHub()"><span class="choice-icon">▸</span><span><strong>Start guided tutorials</strong><small>'+lessons.length+' hands-on lessons · '+summary.complete+' completed</small></span><span class="choice-arrow">›</span></button><button class="welcome-choice" id="welcomeEnter" onclick="modal.close()"><span class="choice-icon">✦</span><span><strong>Enter drawing workspace</strong><small>Open your loaded PFD and P&amp;ID.</small></span><span class="choice-arrow">›</span></button></div><div class="welcome-foot"><button class="outline" id="welcomeHelp" onclick="help()">Open Help &amp; reference</button><small>Help and Tutorials stay available on the top bar.<br>This screen appears every time the application loads.</small></div>',780)
+}
+function help(id='start'){openHelp(id)}
+function openHelp(id='start'){
+if(!helpTopics.some(t=>t.id===id))id='start';
+popup('Help &amp; reference'.replace('&amp;','&'),'<div class="learn-head"><p>Find instructions by tool, task or keyword. Choose a topic to read its steps.</p><button class="outline" onclick="tutorialHub()">Guided tutorials</button><button class="outline" onclick="printHelp()">Print guide</button></div><div class="help-layout"><div class="help-side"><input id="helpSearch" type="search" placeholder="Search help (e.g. valve, save)" aria-label="Search help"><div id="helpList" class="help-list"></div></div><article class="help-article" id="helpArticle" tabindex="0"></article></div><div class="learn-foot"><small><b>'+helpTopics.length+' topics</b> · '+esc(productContact)+' · WhatsApp : '+esc(productPhone)+'</small><button onclick="about()">About</button></div>',1100);
+$('helpSearch').oninput=()=>filterHelp($('helpSearch').value,null,true);
+filterHelp('',id,false)
+}
+function helpMatches(q){
+const words=q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+return helpTopics.filter(t=>words.every(w=>[t.group,t.title,t.summary,t.steps.join(' '),t.tip,t.terms].join(' ').toLowerCase().includes(w)))
+}
+function filterHelp(q,id,first){
+let list=helpMatches(q),found=list.find(t=>t.id===id)||list[0];
+let groups=[...new Set(list.map(t=>t.group))];
+$('helpList').innerHTML=list.length?groups.map(g=>'<div class="help-group">'+esc(g)+'</div>'+list.filter(t=>t.group===g).map(t=>'<button class="help-topic '+(found.id===t.id?'chosen':'')+'" data-topic="'+t.id+'" onclick="showHelpTopic(\''+t.id+'\')">'+esc(t.title)+'</button>').join('')).join(''):'<p class="help-empty">No matching topics. Try a shorter keyword such as tag, pump or PDF.</p>';
+if(found){showHelpTopic(found.id);if(!first){const btn=$('helpList').querySelector('[data-topic="'+found.id+'"]');btn?.scrollIntoView({block:'nearest'})}}else $('helpArticle').innerHTML='<div class="panel">No results. Try a different keyword or clear the search box.</div>'
+}
+function showHelpTopic(id){
+const t=helpTopics.find(d=>d.id===id);if(!t)return;
+$('helpList').querySelectorAll('[data-topic]').forEach(el=>{let active=el.dataset.topic===id;el.classList.toggle('chosen',active);el.setAttribute('aria-current',active?'true':'false')});
+let lesson=lessons.find(l=>l.id===t.lesson);
+$('helpArticle').innerHTML='<div class="kicker">'+esc(t.group)+'</div><h2>'+esc(t.title)+'</h2><p class="help-summary">'+esc(t.summary)+'</p><h3>How to use it</h3><ol class="help-steps">'+t.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><div class="help-tip"><strong>Good to know</strong><p>'+esc(t.tip)+'</p></div>'+(lesson?'<div class="help-practice"><span><b>Try it in the editor</b><small>'+esc(lesson.title)+'</small></span><button class="key" onclick="beginLesson(\''+lesson.id+'\')">Start lesson</button></div>':'')+(id==='categories'||id==='legend'?'<button class="outline" onclick="legend()">Browse graphical symbol legend</button>':'');
+$('helpArticle').scrollTop=0
+}
+function printHelp(){
+const pages='<section class="manual-intro"><h1>Linecraft 0.2.0 · Beginner guide</h1><p>'+esc(productContact)+' · WhatsApp : '+esc(productPhone)+'</p><p>Open Help or Tutorials on the application top bar. Guided practice uses a separate project. This printed guide accompanies the interactive lessons.</p><h2>Reference topics</h2><ul>'+helpTopics.map(t=>'<li>'+esc(t.group)+' / '+esc(t.title)+'</li>').join('')+'</ul></section>'+helpTopics.map(t=>'<section class="manual-topic"><h2>'+esc(t.title)+'</h2><p>'+esc(t.summary)+'</p><ol>'+t.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p><b>Good to know:</b> '+esc(t.tip)+'</p></section>').join('')+'<section class="manual-intro"><h1>Guided exercises</h1><p>Follow these steps in Tutorials. Checks are available in the live application.</p></section>'+lessons.map(l=>'<section class="manual-topic"><h2>'+esc(l.title)+'</h2><p>'+esc(l.desc)+'</p><ol>'+l.steps.map(st=>'<li><b>'+esc(st.title)+'.</b> '+esc(st.task)+' <i>'+esc(st.tip)+'</i></li>').join('')+'</ol></section>').join('');
+modal.close();$('print').className='learning-manual';$('print').innerHTML=pages;window.print()
+}
+function tutorialHub(){
+const summary=progressInfo(),msg=practice?'Practice is active. Resume it or select another lesson to start a fresh practice drawing.':'Your current project stays in this tab while you practice. No edits to practice drawings are written to the real project’s local draft. Save real work before refreshing or closing the browser.';
+popup('Guided tutorials','<div class="tutorial-intro"><div><div class="kicker">Beginner course</div><h2>Learn by drawing</h2><p>'+esc(msg)+'</p></div><div class="course-progress"><b>'+summary.complete+' / '+summary.total+'</b><small>lessons completed</small><progress value="'+summary.complete+'" max="'+summary.total+'"></progress></div></div><div class="row tutorial-actions">'+(practice?'<button class="key" onclick="modal.close()">Resume current lesson</button>':'<button class="key" onclick="beginLesson(\''+(lessons.find(l=>!learningProgress[l.id]?.all)?.id||lessons[0].id)+'\')">Start next lesson</button>')+'<button class="outline" onclick="help()">Help &amp; reference</button><div class="push"></div><small>'+lessons.reduce((n,l)=>n+l.steps.length,0)+' guided steps</small></div><div class="lesson-grid">'+lessons.map((l,i)=>{let p=safeProgressRecord(l),isDone=p?.all===true,active=practice?.lesson.id===l.id;return '<button class="lesson-card" data-lesson="'+l.id+'" onclick="'+(active?'modal.close()':'beginLesson(\''+l.id+'\')')+'"><span class="lesson-meta"><span class="lesson-number">'+String(i+1).padStart(2,'0')+'</span><span class="'+(isDone?'lesson-complete':'lesson-count')+'">'+(active?'In progress':isDone?'Completed':p?'Reviewed':l.steps.length+' steps')+'</span></span><strong>'+esc(l.title)+'</strong><span class="lesson-desc">'+esc(l.desc)+'</span><span class="lesson-go">'+(active?'Resume lesson':isDone?'Practice again':'Open lesson')+' <span aria-hidden="true">→</span></span></button>'}).join('')+'</div><div class="learn-foot"><small>Progress is stored in this browser when available. You may repeat or skip any exercise. Close tool dialogs before checking a step.</small><button class="outline" onclick="'+(practice?'endPractice();modal.close()':'modal.close()')+'">'+(practice?'Return to project':'Enter workspace')+'</button></div>',1000)
+}
+function beginLesson(id){
+let l=lessons.find(x=>x.id===id);if(!l)return;
+if(practice&&practice.lesson.id===id){modal.close();return}
+let saved=practice?.saved||{doc,mode,sel,stack,ahead,scale,X,Y,gridOn,snapOn,changed,dirty:$('dirty').textContent,category:$('category').value,search:$('search').value,style:$('styleLine').value};
+practice={lesson:l,saved,token:uid(),idx:0,statuses:Array(l.steps.length).fill(''),events:new Set(),feedback:''};
+resetPracticeDrawing()
+}
+function resetPracticeDrawing(){
+let p=practice;if(!p)return;
+p.token=uid();p.idx=0;p.statuses.fill('');p.events.clear();p.feedback='';
+stack=[];ahead=[];sel=null;changed=false;gridOn=true;snapOn=true;space=false;drag=null;
+if(p.lesson.preset==='blank'){init();doc.name='Practice • Blank drawing'}else{demo();doc.name='Practice • Separator example'}
+$('styleLine').value='Process';$('coach').hidden=false;$('dirty').textContent='PRACTICE';
+modal.close();switchTo(p.lesson.sheet);p.events.clear();renderCoach();fit()
+}
+function clearCoachFocus(){document.querySelectorAll('.coach-focus').forEach(el=>el.classList.remove('coach-focus'))}
+function highlightCoach(){
+clearCoachFocus();let f=practice?.lesson.steps[practice.idx]?.focus;if(!f)return;
+const el=document.querySelector(f);if(el)el.classList.add('coach-focus')
+}
+function renderCoach(){
+if(!practice)return;
+let p=practice,l=p.lesson,st=l.steps[p.idx],last=p.idx===l.steps.length-1,verified=p.statuses.filter(s=>s==='verified').length,read=p.statuses.filter(s=>s==='read').length,skipped=p.statuses.filter(s=>s==='skipped').length;
+let feedback=p.feedback?'<div class="coach-feedback" role="status">'+esc(p.feedback)+'</div>':'';
+$('coach').innerHTML='<div class="coach-heading"><span class="practice-flag">PRACTICE</span><b>'+esc(l.title)+'</b><span class="coach-count">Step '+(p.idx+1)+' of '+l.steps.length+'</span><div class="push"></div><button id="coachExit" onclick="endPractice()" title="Discard practice and return to your original project">Exit practice</button></div><progress max="'+l.steps.length+'" value="'+(p.idx+1)+'"></progress><div class="coach-task"><h3>'+esc(st.title)+'</h3><p>'+esc(st.task)+'</p><small>'+esc(st.tip)+'</small></div>'+feedback+'<div class="coach-buttons"><button id="coachBack" class="outline" onclick="previousLessonStep()" '+(p.idx===0?'disabled':'')+'>← Back</button><button class="outline" onclick="help(\''+l.topic+'\')">Step help</button>'+(l.id==='conversion'&&p.idx===0?'<button class="outline" onclick="sampleDXF()">Download sample DXF</button>':'')+'<button onclick="resetPracticeDrawing()" title="Reset only this practice drawing">Restart</button><div class="push"></div><span class="coach-stats" title="Checked by the editor / manually reviewed / skipped">'+verified+' checked · '+read+' read · '+skipped+' skipped</span><button id="coachSkip" onclick="completePracticeStep(true)">Skip</button><button class="key" id="coachNext" onclick="completePracticeStep(false)">'+(st.check?(last?'Check &amp; finish':'Check &amp; continue'):(last?'Finish':'Continue'))+'</button></div>';
+highlightCoach()
+}
+function previousLessonStep(){if(practice&&practice.idx>0){practice.idx--;practice.feedback='';renderCoach()}}
+function completePracticeStep(skip=false){
+let p=practice;if(!p)return;
+let st=p.lesson.steps[p.idx];
+if(!skip&&st.check){
+ let passed=false;try{passed=!!st.check()}catch{}
+ if(!passed){p.feedback='Not quite yet. Follow the step instructions, then try again. You can open Step help or skip this step.';renderCoach();return}
+}
+p.statuses[p.idx]=skip?'skipped':st.check?'verified':'read';p.feedback='';
+if(p.idx+1<p.lesson.steps.length){p.idx++;renderCoach()}else finishLesson()
+}
+function finishLesson(){
+let p=practice,l=p.lesson,checked=p.statuses.filter(s=>s==='verified').length,read=p.statuses.filter(s=>s==='read').length,skipped=p.statuses.filter(s=>s==='skipped').length,all=checked+read===l.steps.length,id=lessonIndex(l.id),next=lessons[id+1];
+let existing=safeProgressRecord(l);
+if(!existing?.all||all){learningProgress[l.id]={all,checked,read,skipped};try{localStorage.setItem('linecraft-learning-v1',JSON.stringify(learningProgress))}catch{}}
+endPractice();
+popup(all?'Lesson completed':'Lesson reviewed','<div class="lesson-result"><div class="result-mark">'+(all?'✓':'↗')+'</div><h2>'+esc(l.title)+'</h2><p>Your original project is back. Your practice drawing has been discarded. Any files you downloaded remain in your Downloads folder.</p><div class="result-stats"><div><b>'+checked+'</b><small>editor checks</small></div><div><b>'+read+'</b><small>read / tried</small></div><div><b>'+skipped+'</b><small>skipped</small></div></div><p>'+ (all?'All lesson steps were checked or acknowledged.':'You can repeat this lesson to complete any skipped steps.')+' These results measure the lesson only; they do not validate process engineering.</p></div><div class="welcome-foot"><button class="outline" onclick="tutorialHub()">All tutorials</button><button class="outline" onclick="modal.close()">Return to project</button>'+(next?'<button class="key" onclick="beginLesson(\''+next.id+'\')">Next lesson →</button>':'')+'</div>',620)
+}
+function endPractice(){
+if(!practice)return;
+let keep=practice.saved;practice=null;
+clearCoachFocus();$('coach').hidden=true;$('coach').innerHTML='';
+modal.close();doc=keep.doc;stack=keep.stack;ahead=keep.ahead;changed=keep.changed;gridOn=keep.gridOn;snapOn=keep.snapOn;drag=null;space=false;
+restoreLib();switchTo(keep.mode);
+$('search').value=keep.search;$('category').value=keep.category;library();
+$('styleLine').value=keep.style;sel=keep.sel&&get(keep.sel)?keep.sel:null;setTool('select');render();
+scale=keep.scale;X=keep.X;Y=keep.Y;position();$('dirty').textContent=keep.dirty||'';notice('Returned to your original project.')
+}
+function sampleDXF(){
+const dxf=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','0','ENDSEC','0','SECTION','2','ENTITIES','0','LINE','8','0','10','0','20','0','11','90','21','0','0','CIRCLE','8','0','10','130','20','0','40','20','0','TEXT','8','0','10','5','20','28','40','7','1','Practice geometry','0','ENDSEC','0','EOF'].join('\r\n')+'\r\n';
+download('dxf',dxf,'application/dxf','Practice_sample_geometry.dxf');learnEvent('download:sample-dxf')
+}
+
+function contextHelp(){let o=get(sel);help(!o?'details':isLine(o)?(mode==='PID'?'line-data':'streams'):o.k==='raw'?'raw':o.k==='text'?'labels':o.k==='link'?'branches':def(o).loc?'instruments':def(o).cat==='Valves & protection'?'valves':'select')}
+
+base.raw={k:'raw',n:'DXF geometry',cat:'Imported',p:'DX',w:60,h:50,g:path('M-30 25L0-25L30 25')};
+$('styleLine').innerHTML=Object.keys(styles).map(k=>'<option>'+k+'</option>').join('');$('styleLine').onchange=()=>setTool('line');$('category').onchange=$('search').oninput=library;document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));demo();try{let v=localStorage.getItem('linecraft-v1');if(v){doc=verify(JSON.parse(v));restoreLib();$('dirty').textContent='Restored draft'}}catch{demo()}switchTo('PFD');new ResizeObserver(fit).observe(stage);welcome();
+</script></html>
